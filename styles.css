@@ -3394,3 +3394,37 @@ html.hero-locked .cart-fab {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.pp__story {
+  margin: 4px 0;
+  padding-left: 14px;
+  border-left: 2px solid var(--accent);
+  color: #d8d8d8;
+  line-height: 1.55;
+}
+
+/* ---------- Celular: alvos de toque com pelo menos 44px ---------- */
+
+@media (pointer: coarse), (max-width: 640px) {
+  .site-footer__contact a,
+  .cookie-bar__more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .filters-toggle,
+  .site-header__wa,
+  .search-input {
+    min-height: 44px;
+  }
+
+  .modal__guide {
+    padding: 10px 0;
+  }
+
+  .cart__text-link,
+  .cart__clear {
+    min-height: 44px;
+  }
+}

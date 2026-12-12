@@ -317,12 +317,29 @@
     modal.chips = modal.sizesList.querySelectorAll(".size-chip");
   }
 
+  /* História da camisa: texto próprio do produto, depois o específico
+     (stories.js), depois o do time/seleção. Sem nada disso, usa o genérico. */
+  function storyFor(product) {
+    if (product.story) return product.story;
+    var own = window.SETOR_XI_STORIES || {};
+    var id = product.id;
+    var text = own[id] || own[id.replace(/^(retro|especial)-/, "")];
+    if (text) return text;
+    var teams = window.SETOR_XI_TEAM_STORIES || {};
+    var name = product.name.replace(/\s*\(Kids\)\s*$/i, "");
+    var cut = name.indexOf(" \u2014 ");
+    var head = cut === -1 ? name : name.slice(0, cut);
+    var team = head.replace(/\s+\d{4}(\/\d{2,4})?\s*$/, "").replace(/^Corta-?Vento\s+/i, "").trim();
+    return teams[team] || "";
+  }
+
   function openProduct(product) {
     renderGallery(product);
     modal.category.textContent = product.category;
     modal.name.textContent = product.name;
-    modal.story.textContent = product.story || STORY_FALLBACK;
-    modal.story.classList.toggle("modal__story--featured", Boolean(product.story));
+    var storyText = storyFor(product);
+    modal.story.textContent = storyText || STORY_FALLBACK;
+    modal.story.classList.toggle("modal__story--featured", Boolean(storyText));
     if (typeof product.price === "number") {
       fillPrice(modal.price, product.price);
       if (PROMO.on) {
@@ -2447,6 +2464,7 @@
       im.height = 460;
       im.decoding = "async";
       im.loading = i < 3 ? "eager" : "lazy";
+      if (i === 0) im.setAttribute("fetchpriority", "high");
       setCardImage(im, p);
       im.sizes = "(max-width: 900px) 120px, 320px";
       b.appendChild(im);

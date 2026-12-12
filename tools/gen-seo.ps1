@@ -27,6 +27,40 @@ $pdir = Join-Path $proj "p"
 if (Test-Path $pdir) { Remove-Item $pdir -Recurse -Force }
 New-Item -ItemType Directory $pdir | Out-Null
 function HEnc($s) { return [System.Net.WebUtility]::HtmlEncode($s) }
+
+# ---- historias (stories.js): texto proprio da camisa, senao o do time/selecao
+$storyRaw = [System.IO.File]::ReadAllText("$proj\stories.js", [System.Text.Encoding]::UTF8)
+$cut = $storyRaw.IndexOf("window.SETOR_XI_STORIES =")
+if ($cut -lt 0) { throw "stories.js: bloco SETOR_XI_STORIES nao encontrado" }
+function ParseStoryMap($raw) {
+  $h = @{}
+  foreach ($m in [regex]::Matches($raw, '(?m)^\s*"([^"]+)":\s*"((?:[^"\\]|\\.)*)"')) {
+    $h[$m.Groups[1].Value] = $m.Groups[2].Value.Replace('\"', '"').Replace('\\', '\')
+  }
+  return $h
+}
+$teamStories = ParseStoryMap $storyRaw.Substring(0, $cut)
+$ownStories = ParseStoryMap $storyRaw.Substring($cut)
+function TeamOf($n) {
+  $n = $n -replace '\s*\(Kids\)\s*$', ''
+  $c = $n.IndexOf(' ' + [char]0x2014 + ' ')
+  $h = if ($c -eq -1) { $n } else { $n.Substring(0, $c) }
+  $h = $h -replace '\s+\d{4}(/\d{2,4})?\s*$', ''
+  $h = $h -replace '(?i)^Corta-?Vento\s+', ''
+  return $h.Trim()
+}
+function StoryFor($item) {
+  $id = $item.Id
+  if ($ownStories.ContainsKey($id)) { return @("especifica", $ownStories[$id]) }
+  $short = $id -replace '^(retro|especial)-', ''
+  if ($ownStories.ContainsKey($short)) { return @("especifica", $ownStories[$short]) }
+  $tm = TeamOf $item.Name
+  if ($teamStories.ContainsKey($tm)) { return @("time", $teamStories[$tm]) }
+  return @("nenhuma", "")
+}
+$review = New-Object System.Text.StringBuilder
+[void]$review.AppendLine("# Historias das camisas - para revisar")
+[void]$review.AppendLine("")
 foreach ($i in $items) {
   $isKids = ($i.Cat -eq "Kids")
   $sizes = if ($isKids) { "Tamanhos infantis, por idade." } else { "Tamanhos PP ao 4GG." }
@@ -38,12 +72,19 @@ foreach ($i in $items) {
   $ld = [ordered]@{ "@context" = "https://schema.org"; "@type" = "Product"; name = $i.Name; image = @($imgAbs); category = $i.Cat; url = $url }
   if ($hasPrice) { $ld["offers"] = [ordered]@{ "@type" = "Offer"; priceCurrency = "BRL"; price = ([int]$i.Price).ToString("0.00", [System.Globalization.CultureInfo]::InvariantCulture); url = $url } }
   $json = ($ld | ConvertTo-Json -Depth 5 -Compress) -replace '</', '<\/'
+  $st = StoryFor $i
+  [void]$review.AppendLine("### " + $i.Name)
+  [void]$review.AppendLine("``" + $i.Id + "`` - tipo: " + $st[0])
+  [void]$review.AppendLine("")
+  [void]$review.AppendLine($(if ($st[1]) { $st[1] } else { "(sem historia: usa o texto padrao)" }))
+  [void]$review.AppendLine("")
+  $storyP = if ($st[1]) { "<p class=""pp__story"">" + (HEnc $st[1]) + "</p>" } else { "" }
   $page = $tpl
   $map = [ordered]@{
     "{{NAME_ENC}}" = [uri]::EscapeDataString($i.Name)
     "{{NAME}}" = (HEnc $i.Name); "{{DESC}}" = (HEnc $desc); "{{OGDESC}}" = (HEnc "$priceText - $sizes Pedido pelo WhatsApp."); "{{URL}}" = $url
     "{{IMAGE_ABS}}" = $imgAbs; "{{IMAGE}}" = $i.Image; "{{JSONLD}}" = $json; "{{ID}}" = $i.Id
-    "{{CATEGORY}}" = (HEnc $i.Cat); "{{PRICE_TEXT}}" = $priceText; "{{SIZES}}" = $sizes; "{{VER}}" = $ver
+    "{{STORY_P}}" = $storyP; "{{CATEGORY}}" = (HEnc $i.Cat); "{{PRICE_TEXT}}" = $priceText; "{{SIZES}}" = $sizes; "{{VER}}" = $ver
   }
   foreach ($k in $map.Keys) { $page = $page.Replace($k, $map[$k]) }
   $d = Join-Path $pdir $i.Id
@@ -97,3 +138,5 @@ if (-not $rxBlock.IsMatch($html)) {
 }
 [System.IO.File]::WriteAllText("$proj\index.html", $html, $utf8)
 "produtos: $($items.Count) | sitemap.xml, robots.txt e noscript atualizados"
+
+if ($env:SXI_REVIEW) { [System.IO.File]::WriteAllText($env:SXI_REVIEW, $review.ToString(), $utf8) }

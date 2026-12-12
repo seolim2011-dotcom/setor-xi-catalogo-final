@@ -1,4 +1,4 @@
-﻿$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Stop"
 $proj = "C:\Users\seoli\Setor xi catalogo"
 $scratch = if ($env:SXI_SCRATCH) { $env:SXI_SCRATCH } else { "$proj\tools\out" }
 New-Item -ItemType Directory -Force $scratch | Out-Null
@@ -12,10 +12,11 @@ $html   = [System.IO.File]::ReadAllText("$proj\index.html") -replace "`r`n", "`n
 $css    = [System.IO.File]::ReadAllText("$proj\styles.css") -replace "`r`n", "`n"
 $appjs  = [System.IO.File]::ReadAllText("$proj\app.js") -replace "`r`n", "`n"
 $prodjs = [System.IO.File]::ReadAllText("$proj\products.js") -replace "`r`n", "`n"
+$storyjs = [System.IO.File]::ReadAllText("$proj\stories.js") -replace "`r`n", "`n"
 
 # cache-busting: bump ?v= dos assets do index.html a cada build (GitHub Pages)
 $ver = Get-Date -Format "yyyyMMddHHmm"
-$htmlNew = [regex]::Replace($html, '(styles\.css|products\.js|app\.js|supabase\.js)\?v=[0-9]+', ('$1?v=' + $ver))
+$htmlNew = [regex]::Replace($html, '(styles\.css|products\.js|stories\.js|app\.js|supabase\.js)\?v=[0-9]+', ('$1?v=' + $ver))
 if ($htmlNew -ne $html) {
   $html = $htmlNew
   [System.IO.File]::WriteAllText("$proj\index.html", $html, (New-Object System.Text.UTF8Encoding $false))
@@ -89,7 +90,7 @@ if ($appPatched.Contains('img.srcset =')) { throw "app.js srcset still present i
 $appPatched = $appPatched.Replace("var SURVEY_ENABLED = true;", "var SURVEY_ENABLED = false;")
 if (-not $appPatched.Contains("var SURVEY_ENABLED = false;")) { throw "app.js survey flag patch failed" }
 
-$script = $imgMap + "`n`n" + $prodjs + "`n`n" + $appPatched
+$script = $imgMap + "`n`n" + $prodjs + "`n`n" + $storyjs + "`n`n" + $appPatched
 
 # --- embed category background images referenced in app.js (img/bg-*.jpg) ---
 Get-ChildItem "$proj\img\bg-*.jpg" -ErrorAction SilentlyContinue | ForEach-Object {
