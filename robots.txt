@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://setorxi.com.br/sitemap.xml

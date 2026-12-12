@@ -1894,6 +1894,124 @@ html.hero-locked .cart-fab {
   scrollbar-width: thin;
 }
 
+/* ---------- Ajuda (Como comprar, Pix, trocas, FAQ) ---------- */
+
+.help__item {
+  border-top: 1px solid var(--border);
+  padding: 4px 0;
+}
+
+.help__item:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.help__item summary {
+  cursor: pointer;
+  padding: 10px 0;
+  font-size: var(--step1);
+  font-weight: 700;
+  color: var(--white);
+  list-style-position: outside;
+}
+
+.help__item summary::marker {
+  color: var(--accent);
+}
+
+.help__item[open] summary {
+  color: var(--accent);
+}
+
+.help__item p,
+.help__item ol {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: var(--step0);
+  line-height: 1.55;
+}
+
+.help__item ol {
+  padding-left: 20px;
+}
+
+.help__item li + li {
+  margin-top: 4px;
+}
+
+.help__item strong {
+  color: var(--white);
+}
+
+.proof {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 4px 0 12px;
+}
+
+.proof__pick input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.proof__btn,
+.proof__send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.proof__btn {
+  border: 1px solid var(--border-strong);
+  color: var(--white);
+}
+
+.proof__pick input:focus-visible + .proof__btn {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.proof__send {
+  border: none;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.proof__send:disabled {
+  background: var(--surface-2);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.proof__name,
+.proof__status {
+  margin: 0;
+  font-size: var(--step-1);
+  color: var(--muted);
+  min-height: 1.2em;
+}
+
+.proof__status {
+  color: var(--accent);
+}
+
+.cart__pix {
+  margin: 0;
+  font-size: var(--step-1);
+  line-height: 1.4;
+  color: var(--muted);
+}
+
   </style>
 </head>
 <body>
@@ -1937,12 +2055,353 @@ html.hero-locked .cart-fab {
 
   <main class="container">
     <section class="grid" id="product-grid" aria-live="polite"></section>
+    <!-- seo:start (gerado por tools/gen-seo.ps1) -->
     <noscript>
-      <p style="padding: 40px 0; color: #9a9a9a">
-        Ative o JavaScript para ver o catálogo. Ou fale com a gente:
-        <a href="https://instagram.com/setorxi" style="color: #1fdd6d">@setorxi</a>.
-      </p>
+    <p style="padding: 40px 0 8px; color: #9a9a9a">
+      Ative o JavaScript para ver o catálogo completo, com fotos, carrinho e pedido pelo WhatsApp.
+      Ou fale com a gente: <a href="https://instagram.com/setorxi" style="color: #1fdd6d">@setorxi</a>
+      · <a href="https://wa.me/5545991271005" style="color: #1fdd6d">WhatsApp (45) 99127-1005</a>.
+    </p>
+      <h2>Camisas de Seleção</h2>
+      <ul>
+        <li>Alemanha 2026/27 — Casa - R$ 195,00</li>
+        <li>Alemanha 2026/27 — Fora - R$ 195,00</li>
+        <li>Argentina 2026/27 — Casa - R$ 195,00</li>
+        <li>Argentina 2026/27 — Fora - R$ 195,00</li>
+        <li>Bélgica 2026/27 — Casa - R$ 195,00</li>
+        <li>Brasil 2026/27 — Manga Longa - R$ 195,00</li>
+        <li>Cabo Verde 2026/27 — Casa - R$ 195,00</li>
+        <li>Espanha 2026/27 — Casa - R$ 195,00</li>
+        <li>Espanha 2026/27 — Fora - R$ 195,00</li>
+        <li>França 2026/27 — Casa - R$ 195,00</li>
+        <li>França 2026/27 — Fora - R$ 195,00</li>
+        <li>Argélia 2026/27 — Casa - R$ 195,00</li>
+        <li>Argélia 2026/27 — Fora - R$ 195,00</li>
+        <li>Austrália 2026/27 — Casa - R$ 195,00</li>
+        <li>Austrália 2026/27 — Fora - R$ 195,00</li>
+        <li>Áustria 2026/27 — Casa - R$ 195,00</li>
+        <li>Bélgica 2026/27 — Fora - R$ 195,00</li>
+        <li>Bósnia 2026/27 — Casa - R$ 195,00</li>
+        <li>Bósnia 2026/27 — Fora - R$ 195,00</li>
+        <li>Brasil 2026/27 — Fora - R$ 195,00</li>
+        <li>Brasil 2026/27 — Terceira - R$ 195,00</li>
+        <li>Canadá 2026/27 — Casa - R$ 195,00</li>
+        <li>Colômbia 2026/27 — Casa - R$ 195,00</li>
+        <li>Colômbia 2026/27 — Fora - R$ 195,00</li>
+        <li>RD Congo 2026/27 — Casa - R$ 195,00</li>
+        <li>Croácia 2026/27 — Casa - R$ 195,00</li>
+        <li>Croácia 2026/27 — Fora - R$ 195,00</li>
+        <li>Curaçao 2026/27 — Casa - R$ 195,00</li>
+        <li>Escócia 2026/27 — Casa - R$ 195,00</li>
+        <li>Escócia 2026/27 — Fora - R$ 195,00</li>
+        <li>Holanda 2026/27 — Casa - R$ 195,00</li>
+        <li>Holanda 2026/27 — Fora - R$ 195,00</li>
+        <li>Inglaterra 2026/27 — Casa - R$ 195,00</li>
+        <li>Inglaterra 2026/27 — Fora - R$ 195,00</li>
+        <li>Irã 2026/27 — Casa - R$ 195,00</li>
+        <li>Itália 2026/27 — Casa - R$ 195,00</li>
+        <li>Japão 2026/27 — Casa - R$ 195,00</li>
+        <li>Japão 2026/27 — Fora - R$ 195,00</li>
+        <li>México 2026/27 — Casa - R$ 195,00</li>
+        <li>México 2026/27 — Fora - R$ 195,00</li>
+        <li>México 2026/27 — Terceira - R$ 195,00</li>
+        <li>Noruega 2026/27 — Casa - R$ 195,00</li>
+        <li>Noruega 2026/27 — Fora - R$ 195,00</li>
+        <li>Noruega 2026/27 — Terceira - R$ 195,00</li>
+        <li>Paraguai 2026/27 — Casa - R$ 195,00</li>
+        <li>Paraguai 2026/27 — Fora - R$ 195,00</li>
+        <li>Portugal 2026/27 — Casa - R$ 195,00</li>
+        <li>Portugal 2026/27 — Fora - R$ 195,00</li>
+        <li>Suíça 2026/27 — Casa - R$ 195,00</li>
+        <li>Suíça 2026/27 — Fora - R$ 195,00</li>
+        <li>Uruguai 2026/27 — Casa - R$ 195,00</li>
+        <li>Uruguai 2026/27 — Fora - R$ 195,00</li>
+        <li>Grécia 2026/27 — Casa - R$ 195,00</li>
+        <li>Itália 2026/27 — Fora - R$ 195,00</li>
+      </ul>
+      <h2>Camisas de Clube</h2>
+      <ul>
+        <li>Corinthians 2026/27 — Casa - R$ 195,00</li>
+        <li>Corinthians 2026/27 — Fora - R$ 195,00</li>
+        <li>Cruzeiro 2026/27 — Casa - R$ 195,00</li>
+        <li>Cruzeiro 2026/27 — Fora - R$ 195,00</li>
+        <li>Flamengo 2026/27 — Casa - R$ 195,00</li>
+        <li>Flamengo 2026/27 — Fora - R$ 195,00</li>
+        <li>Grêmio 2026/27 — Casa - R$ 195,00</li>
+        <li>Grêmio 2026/27 — Fora - R$ 195,00</li>
+        <li>Palmeiras 2026/27 — Casa - R$ 195,00</li>
+        <li>Palmeiras 2026/27 — Fora - R$ 195,00</li>
+        <li>Santos 2026/27 — Casa - R$ 195,00</li>
+        <li>Santos 2026/27 — Fora - R$ 195,00</li>
+        <li>São Paulo 2026/27 — Casa - R$ 195,00</li>
+        <li>São Paulo 2026/27 — Fora - R$ 195,00</li>
+        <li>Vasco 2026/27 — Casa - R$ 195,00</li>
+        <li>Vasco 2026/27 — Fora - R$ 195,00</li>
+        <li>Arsenal 2026/27 — Terceira - R$ 195,00</li>
+        <li>Aston Villa 2026/27 — Casa - R$ 195,00</li>
+        <li>Barcelona 2026/27 — Casa - R$ 195,00</li>
+        <li>Chelsea 2026/27 — Casa - R$ 195,00</li>
+        <li>Inter de Milão 2026/27 — Casa - R$ 195,00</li>
+        <li>Kawasaki Frontale 2026/27 — Casa - R$ 195,00</li>
+        <li>Manchester United 2026/27 — Terceira - R$ 195,00</li>
+        <li>Napoli 2026/27 — Casa - R$ 195,00</li>
+        <li>Napoli 2026/27 — Fora - R$ 195,00</li>
+        <li>PSG 2026/27 — Casa - R$ 195,00</li>
+        <li>Real Madrid 2026/27 — Casa - R$ 195,00</li>
+        <li>Real Madrid 2026/27 — Fora - R$ 195,00</li>
+        <li>Benfica 2026/27 — Casa - R$ 195,00</li>
+        <li>Botafogo 2026/27 — Casa - R$ 195,00</li>
+        <li>FC Porto 2026/27 — Casa - R$ 195,00</li>
+        <li>Lyon 2026/27 — Casa - R$ 195,00</li>
+        <li>Newcastle 2026/27 — Casa - R$ 195,00</li>
+        <li>Real Madrid 2026/27 — Terceira - R$ 195,00</li>
+        <li>Sport Recife 2024/25 — Casa - R$ 195,00</li>
+        <li>Sport Recife 2026/27 — Casa - R$ 195,00</li>
+        <li>Juventus 2026/27 — Fora - R$ 195,00</li>
+        <li>Peñarol 2026/27 — Casa - R$ 195,00</li>
+        <li>Barcelona 2026/27 — Terceira - R$ 195,00</li>
+        <li>Ajax 2026/27 — Casa - R$ 195,00</li>
+        <li>Atlético de Madrid 2026/27 — Casa - R$ 195,00</li>
+        <li>Bayern de Munique 2026/27 — Casa - R$ 195,00</li>
+        <li>Bayern de Munique 2026/27 — Fora - R$ 195,00</li>
+        <li>Boca Juniors 2026/27 — Casa - R$ 195,00</li>
+        <li>Chelsea 2026/27 — Terceira - R$ 195,00</li>
+        <li>Grêmio 2026/27 — Terceira - R$ 195,00</li>
+        <li>Inter Miami 2026/27 — Casa - R$ 195,00</li>
+        <li>Mônaco 2026/27 — Casa - R$ 195,00</li>
+        <li>Sevilla 2026/27 — Casa - R$ 195,00</li>
+        <li>Arsenal 2026/27 — Manga Longa - R$ 195,00</li>
+        <li>Atlante 2026/27 — Casa - R$ 195,00</li>
+        <li>Beşiktaş 2026/27 — Casa - R$ 195,00</li>
+        <li>Bournemouth 2026/27 — Casa - R$ 195,00</li>
+        <li>Red Bull Bragantino 2026/27 — Casa - R$ 195,00</li>
+        <li>Fluminense 2026/27 — Terceira - R$ 195,00</li>
+        <li>Fulham 2026/27 — Casa - R$ 195,00</li>
+        <li>Lazio 2026/27 — Casa - R$ 195,00</li>
+        <li>Nottingham Forest 2026/27 — Terceira - R$ 195,00</li>
+        <li>Parma 2026/27 — Casa - R$ 195,00</li>
+        <li>Real Betis 2026/27 — Fora - R$ 195,00</li>
+        <li>Real Sociedad 2026/27 — Terceira - R$ 195,00</li>
+        <li>River Plate 2026/27 — Casa - R$ 195,00</li>
+        <li>Roma 2026/27 — Casa - R$ 195,00</li>
+        <li>Wolves 2026/27 — Fora - R$ 195,00</li>
+        <li>Wrexham 2026/27 — Casa - R$ 195,00</li>
+        <li>Celtic 2026/27 — Casa - R$ 195,00</li>
+        <li>Hull City 2026/27 — Casa - R$ 195,00</li>
+        <li>Inter de Milão 2026/27 — Fora - R$ 195,00</li>
+        <li>Inter de Milão 2026/27 — Terceira - R$ 195,00</li>
+        <li>Liverpool 2026/27 — Casa - R$ 195,00</li>
+        <li>Liverpool 2026/27 — Fora - R$ 195,00</li>
+        <li>Manchester City 2026/27 — Fora - R$ 195,00</li>
+        <li>Milan 2026/27 — Casa - R$ 195,00</li>
+        <li>Monterrey 2026/27 — Casa - R$ 195,00</li>
+        <li>Panathinaikos 2026/27 — Casa - R$ 195,00</li>
+        <li>Paris FC 2026/27 — Casa - R$ 195,00</li>
+        <li>PSG 2026/27 — Fora - R$ 195,00</li>
+        <li>Remo 2026/27 — Fora - R$ 195,00</li>
+        <li>Roma 2026/27 — Fora - R$ 195,00</li>
+        <li>Schalke 04 2026/27 — Casa - R$ 195,00</li>
+        <li>Aston Villa 2026/27 — Fora - R$ 195,00</li>
+        <li>Palmeiras 2026/27 — Terceira - R$ 195,00</li>
+      </ul>
+      <h2>Edições Especiais</h2>
+      <ul>
+        <li>País de Gales — Edição Especial (150 Anos)</li>
+        <li>Newcastle 2004/06 — Edição Especial</li>
+        <li>Milan 2025/26 — Edição Especial</li>
+        <li>Liverpool 2026/27 — Edição Especial</li>
+        <li>Espanha 2026/27 — Edição Especial</li>
+        <li>Barcelona 2026/27 — Edição Especial</li>
+        <li>Barcelona 2024/25 — Edição Especial (Travis Scott)</li>
+        <li>Alemanha 2026/27 — Edição Especial</li>
+        <li>Ajax 2025/26 — Edição Especial</li>
+        <li>Argentina 2024 — Edição Especial</li>
+        <li>Barcelona — Edição Especial (125 Anos)</li>
+        <li>Barcelona 2025/26 — Edição Especial</li>
+        <li>Espanha — Edição Especial (Grená)</li>
+        <li>Inter Miami 2024/25 — Edição Especial</li>
+        <li>Japão 2024 — Edição Especial (Ace)</li>
+        <li>Vasco 2025/26 — Edição Especial</li>
+        <li>Barcelona 2026/27 — Edição Especial (Mamba)</li>
+        <li>Barcelona 2025/26 — Edição Especial (Olivia Rodrigo)</li>
+        <li>Portugal 2026/27 — Edição Especial</li>
+        <li>Bahia 2025/26 — Edição Especial (Superman)</li>
+        <li>Flamengo 2025/26 — Edição Especial</li>
+        <li>Manchester City 2023/24 — Edição Especial</li>
+        <li>México 2025 — Edição Especial</li>
+        <li>Milan 1997/98 — Edição Especial</li>
+        <li>PSG 2026/27 — Edição Especial (Dior)</li>
+        <li>Sporting 2025/26 — Edição Especial (Natal)</li>
+        <li>Barcelona 2024/25 — Edição Especial (Travis Scott Preta)</li>
+        <li>Barcelona 2025/26 — Edição Especial (Travis Scott)</li>
+        <li>Argentina 2026/27 — Edição Especial (Despedida do Messi)</li>
+      </ul>
+      <h2>Retrô</h2>
+      <ul>
+        <li>Barcelona 1998/99 — Centenário - R$ 230,00</li>
+        <li>Real Madrid 2017/18 — Casa - R$ 230,00</li>
+        <li>Real Madrid 2017/18 — Terceira - R$ 230,00</li>
+        <li>Milan 2006/07 — Fora - R$ 230,00</li>
+        <li>Roma 2000/01 — Fora - R$ 230,00</li>
+        <li>Grêmio — Anos 90 - R$ 230,00</li>
+        <li>Ajax 1995/96 - R$ 230,00</li>
+        <li>Alemanha 1990 - R$ 230,00</li>
+        <li>Alemanha 2014 — Casa - R$ 230,00</li>
+        <li>Alemanha 2014 — Fora - R$ 230,00</li>
+        <li>Argentina 2000/01 - R$ 230,00</li>
+        <li>Argentina 2006 - R$ 230,00</li>
+        <li>Arsenal 2001/02 - R$ 230,00</li>
+        <li>Arsenal 2004/05 - R$ 230,00</li>
+        <li>Aston Villa 1988 - R$ 230,00</li>
+        <li>Atlético Paranaense - R$ 230,00</li>
+        <li>Barcelona 2010/11 - R$ 230,00</li>
+        <li>Barcelona 2014/15 - R$ 230,00</li>
+        <li>Boca Juniors 2001 - R$ 230,00</li>
+        <li>Brasil 1958 - R$ 230,00</li>
+        <li>Brasil 1971 - R$ 230,00</li>
+        <li>Brasil 2002 - R$ 230,00</li>
+        <li>Brasil 2006 - R$ 230,00</li>
+        <li>Brasil 1994 - R$ 230,00</li>
+        <li>Brasil 1998 — Goleiro - R$ 230,00</li>
+        <li>Corinthians 1999/00 - R$ 230,00</li>
+        <li>Espanha 2010 — Casa - R$ 230,00</li>
+        <li>Espanha 2010 — Fora - R$ 230,00</li>
+        <li>Fenerbahçe 2008/09 - R$ 230,00</li>
+        <li>Fiorentina 1997/98 — Casa - R$ 230,00</li>
+        <li>Flamengo 1981 - R$ 230,00</li>
+        <li>Flamengo 2019 - R$ 230,00</li>
+        <li>Fluminense 2010 - R$ 230,00</li>
+        <li>França 1998 - R$ 230,00</li>
+        <li>França 2018 - R$ 230,00</li>
+        <li>Getafe 2009/10 - R$ 230,00</li>
+        <li>Grêmio 2000 - R$ 230,00</li>
+        <li>Grêmio 1997/98 - R$ 230,00</li>
+        <li>Holanda 1988 — Casa - R$ 230,00</li>
+        <li>Holanda 1988 — Fora - R$ 230,00</li>
+        <li>Holanda 1978/80 - R$ 230,00</li>
+        <li>Inter de Milão 1998 - R$ 230,00</li>
+        <li>Itália 2004 - R$ 230,00</li>
+        <li>Japão 2006 - R$ 230,00</li>
+        <li>Japão 2014 - R$ 230,00</li>
+        <li>Leganés 1998/00 - R$ 230,00</li>
+        <li>Manchester City 2011/12 - R$ 230,00</li>
+        <li>Manchester City 2013/14 - R$ 230,00</li>
+        <li>Manchester City 2022/23 - R$ 230,00</li>
+        <li>Manchester City 1981/82 - R$ 230,00</li>
+        <li>Milan 2006/07 — Casa - R$ 230,00</li>
+        <li>FC Porto 1995/96 - R$ 230,00</li>
+        <li>PSG 2000/01 - R$ 230,00</li>
+        <li>PSG 2017/18 - R$ 230,00</li>
+        <li>PSG 1994/95 - R$ 230,00</li>
+        <li>PSG 1995/96 - R$ 230,00</li>
+        <li>Real Madrid 2007/08 - R$ 230,00</li>
+        <li>Real Madrid 2011/12 - R$ 230,00</li>
+        <li>Real Madrid 2016/17 - R$ 230,00</li>
+        <li>Sport Recife 2016 - R$ 230,00</li>
+        <li>São Paulo 1993 - R$ 230,00</li>
+        <li>São Paulo 2007 - R$ 230,00</li>
+        <li>Valencia 1995/96 - R$ 230,00</li>
+        <li>Vasco 1988 - R$ 230,00</li>
+        <li>Vasco 1997 - R$ 230,00</li>
+        <li>Vasco 2000 - R$ 230,00</li>
+        <li>Atlético Mineiro 1995 - R$ 230,00</li>
+        <li>Bélgica 2002 - R$ 230,00</li>
+        <li>Espanha 2002 - R$ 230,00</li>
+        <li>Manchester United 2007/08 - R$ 230,00</li>
+        <li>Santos 2013 - R$ 230,00</li>
+        <li>Barcelona 2007/08 - R$ 230,00</li>
+        <li>Fulham 2002/03 - R$ 230,00</li>
+        <li>Arsenal 2010/11 - R$ 230,00</li>
+        <li>Boca Juniors 1993/94 - R$ 230,00</li>
+        <li>Chelsea 2005/06 - R$ 230,00</li>
+        <li>Chelsea 2011/12 - R$ 230,00</li>
+        <li>Corinthians 1994 - R$ 230,00</li>
+        <li>Borussia Dortmund 1996/97 - R$ 230,00</li>
+        <li>Flamengo 1997 - R$ 230,00</li>
+        <li>França 2006 - R$ 230,00</li>
+        <li>Inglaterra 1998/99 - R$ 230,00</li>
+        <li>Milan 2011/12 — Manga Longa - R$ 230,00</li>
+        <li>Napoli 1986/87 - R$ 230,00</li>
+        <li>Palmeiras 1992/93 - R$ 230,00</li>
+        <li>Parma 2005/06 - R$ 230,00</li>
+        <li>FC Porto 2003/04 - R$ 230,00</li>
+        <li>Barcelona 2001/02 — Fora - R$ 230,00</li>
+        <li>Chelsea 1998/99 — Fora - R$ 230,00</li>
+        <li>Lazio 2000/01 - R$ 230,00</li>
+        <li>Liverpool 2002/03 - R$ 230,00</li>
+        <li>Manchester City 1999/00 - R$ 230,00</li>
+        <li>Milan 2011/12 — Manga Curta - R$ 230,00</li>
+        <li>Sampdoria 2016/17 - R$ 230,00</li>
+        <li>Corinthians 1988 - R$ 230,00</li>
+        <li>Croácia 1998 — Casa - R$ 230,00</li>
+        <li>Croácia 1998 — Fora - R$ 230,00</li>
+        <li>Cruzeiro 1993/94 - R$ 230,00</li>
+        <li>Fiorentina 1997/98 — Fora - R$ 230,00</li>
+        <li>Grécia 2004 - R$ 230,00</li>
+        <li>Inglaterra 2006 - R$ 230,00</li>
+        <li>Nigéria 1994 — Casa - R$ 230,00</li>
+        <li>Nigéria 1994 — Fora - R$ 230,00</li>
+        <li>Nigéria 1998 - R$ 230,00</li>
+        <li>Noruega 1998/99 - R$ 230,00</li>
+        <li>Real Betis 1995/96 - R$ 230,00</li>
+        <li>Uruguai 1990 - R$ 230,00</li>
+        <li>Itália 1994 — Fora - R$ 230,00</li>
+        <li>Palmeiras 1994/95 — Fora - R$ 230,00</li>
+        <li>Palmeiras 1999/00 — Casa - R$ 230,00</li>
+      </ul>
+      <h2>Corta-Ventos</h2>
+      <ul>
+        <li>Corta-Vento Japão 2026/27 — Dupla Face - R$ 310,00</li>
+        <li>Corta-Vento Argentina 2026/27 — Azul-Marinho - R$ 310,00</li>
+        <li>Corta-Vento Argentina 2026/27 — Branco - R$ 310,00</li>
+        <li>Corta-Vento Espanha 2026/27 - R$ 310,00</li>
+      </ul>
+      <h2>Kids</h2>
+      <ul>
+        <li>Ajax 2026/27 — Casa (Kids) - R$ 140,00</li>
+        <li>Argentina 2026/27 — Despedida do Messi (Kids) - R$ 140,00</li>
+        <li>Aston Villa 2026/27 — Casa (Kids) - R$ 140,00</li>
+        <li>Atlético Mineiro 2026/27 — Casa (Kids) - R$ 140,00</li>
+        <li>Barcelona 2014/15 — Casa (Kids) - R$ 140,00</li>
+        <li>Barcelona 2026/27 — Casa (Kids) - R$ 140,00</li>
+        <li>Barcelona 2026/27 — Mamba (Kids) - R$ 140,00</li>
+        <li>Bayern de Munique 2026/27 — Casa (Kids) - R$ 140,00</li>
+        <li>Bayern de Munique 2026/27 — Fora (Kids) - R$ 140,00</li>
+        <li>Brasil 2026/27 — Casa (Kids) - R$ 140,00</li>
+        <li>Cabo Verde 2026/27 — Casa (Kids) - R$ 140,00</li>
+        <li>Chelsea 2026/27 — Casa (Kids) - R$ 140,00</li>
+        <li>Corinthians 2026/27 — Casa (Kids) - R$ 140,00</li>
+        <li>Cruzeiro 2026/27 — Casa (Kids) - R$ 140,00</li>
+        <li>Espanha 2026/27 — Casa (Kids) - R$ 140,00</li>
+        <li>Espanha 2026/27 — Fora (Kids) - R$ 140,00</li>
+        <li>Flamengo 2026/27 — Casa (Kids) - R$ 140,00</li>
+        <li>Flamengo 2026/27 — Terceira (Kids) - R$ 140,00</li>
+        <li>Fluminense 2026/27 — Casa (Kids) - R$ 140,00</li>
+        <li>França 2026/27 — Casa (Kids) - R$ 140,00</li>
+        <li>Manchester United 2007/08 — Casa (Kids) - R$ 140,00</li>
+        <li>Milan 2006/07 — Casa (Kids) - R$ 140,00</li>
+        <li>Milan 2026/27 — Casa (Kids) - R$ 140,00</li>
+        <li>Milan 2026/27 — Terceira (Kids) - R$ 140,00</li>
+        <li>Napoli 2026/27 — Casa (Kids) - R$ 140,00</li>
+        <li>Newcastle 2026/27 — Casa (Kids) - R$ 140,00</li>
+        <li>Palmeiras 2026/27 — Casa (Kids) - R$ 140,00</li>
+        <li>Panamá 2026/27 — Fora (Kids) - R$ 140,00</li>
+        <li>Paraguai 2026/27 — Casa (Kids) - R$ 140,00</li>
+        <li>PSG 2026/27 — Casa (Kids) - R$ 140,00</li>
+        <li>Real Madrid 2017/18 — Casa (Kids) - R$ 140,00</li>
+        <li>Real Madrid 2017/18 — Terceira (Kids) - R$ 140,00</li>
+        <li>Real Madrid 2026/27 — Fora (Kids) - R$ 140,00</li>
+        <li>Santos 2026/27 — Fora (Kids) - R$ 140,00</li>
+        <li>São Paulo 2026/27 — Casa (Kids) - R$ 140,00</li>
+        <li>Tottenham 2026/27 — Casa (Kids) - R$ 140,00</li>
+        <li>Uruguai 2026/27 — Casa (Kids) - R$ 140,00</li>
+        <li>Palmeiras 2024/25 — Casa (Kids) - R$ 140,00</li>
+        <li>Palmeiras 2026/27 — Fora (Kids) - R$ 140,00</li>
+        <li>Palmeiras 2026/27 — Terceira (Kids) - R$ 140,00</li>
+        <li>Real Madrid 2026/27 — Casa (Kids) - R$ 140,00</li>
+      </ul>
     </noscript>
+    <!-- seo:end -->
   </main>
 
   <footer class="site-footer">
@@ -1951,7 +2410,9 @@ html.hero-locked .cart-fab {
       <nav class="site-footer__contact" aria-label="Contato">
         <a href="https://instagram.com/setorxi" target="_blank" rel="noopener">@setorxi</a>
         <a href="https://wa.me/5545991271005" target="_blank" rel="noopener">WhatsApp (45) 99127-1005</a>
-        <a href="#politica-de-cookies" data-open-policy>Política de cookies</a>
+        <a href="#ajuda" data-open-policy="ajuda">Ajuda</a>
+        <a href="#ajuda" data-open-policy="ajuda:quem-somos">Quem somos</a>
+        <a href="#politica-de-cookies" data-open-policy="cookies">Política de cookies</a>
       </nav>
       <span class="site-footer__meta">© 2026 Setor XI · Vista o Jogo</span>
     </div>
@@ -3749,7 +4210,7 @@ window.SETOR_XI_PRODUCTS = [
   function sizesFor(product) {
     return product && product.category === KIDS_CATEGORY ? KIDS_SIZES : SIZES;
   }
-  var SITE_URL = "https://seolim2011-dotcom.github.io/setor-xi-catalogo-final/";
+  var SITE_URL = "https://setorxi.com.br/";
   var CART_KEY = "setorxi-cart-v1";
 
   var productById = {};
@@ -4206,6 +4667,8 @@ window.SETOR_XI_PRODUCTS = [
       '<button type="button" class="cart__send">Enviar pedido no WhatsApp</button>' +
       '<p class="cart__status" role="status" aria-live="polite"></p>' +
       '<a class="cart__open-wa" target="_blank" rel="noopener" hidden>Abrir o WhatsApp</a>' +
+      '<p class="cart__pix">Pagamento por Pix. Depois de enviar o pedido, a gente passa os dados e você manda o comprovante.</p>' +
+      '<a class="cart__text-link" href="#ajuda" data-open-policy="ajuda:pagamento">Já pagou? Enviar comprovante</a>' +
       '<p class="cart__note"></p>' +
       '<a class="cart__text-link" target="_blank" rel="noopener">Prefere só texto? Enviar com as fotos em link</a>' +
       '<button type="button" class="cart__clear">Esvaziar carrinho</button>' +
@@ -5327,9 +5790,10 @@ window.SETOR_XI_PRODUCTS = [
      O site não usa cookies de publicidade nem de análise: só o
      localStorage essencial (carrinho e a escolha neste aviso). */
   var COOKIE_KEY = "setorxi-cookies-v1";
-  var POLICY_HASH = "#politica-de-cookies";
+  var INFO_HASH = { cookies: "#politica-de-cookies", ajuda: "#ajuda" };
   var policyUi = null;
   var policyOpener = null;
+  var policyKey = "cookies";
 
   function policyHtml() {
     return (
@@ -5349,7 +5813,7 @@ window.SETOR_XI_PRODUCTS = [
       "<h3>Dados que você envia por vontade própria</h3>" +
       "<ul>" +
       "<li><strong>Formulário de contato:</strong> nome, contato e interesse vão para uma planilha da loja (Google Planilhas, processada pelo Google) só para a gente responder você.</li>" +
-      "<li><strong>Pedido pelo WhatsApp:</strong> a mensagem é montada no seu aparelho e enviada por você mesmo, pelo WhatsApp.</li>" +
+      "<li><strong>Pedido pelo WhatsApp:</strong> a mensagem é montada no seu aparelho e enviada por você mesmo, pelo WhatsApp. O mesmo vale para o comprovante do Pix: ele vai direto para o WhatsApp, sem passar por este site.</li>" +
       "</ul>" +
       "<h3>Links para outros serviços</h3>" +
       "<p>Ao tocar nos links do WhatsApp ou do Instagram, você passa a seguir as regras de privacidade deles.</p>" +
@@ -5360,31 +5824,141 @@ window.SETOR_XI_PRODUCTS = [
     );
   }
 
-  function buildPolicy() {
+  function helpHtml() {
+    return (
+      '<span class="modal__category">Ajuda</span>' +
+      '<h2 class="modal__name" id="policy-title">Como comprar na Setor XI</h2>' +
+      '<details class="help__item" data-sec="como-comprar" open><summary>Como comprar</summary><ol>' +
+      "<li>Escolha a camisa e o tamanho e toque em &ldquo;Adicionar ao carrinho&rdquo;.</li>" +
+      "<li>No carrinho, toque em &ldquo;Enviar pedido no WhatsApp&rdquo;. O pedido já vai pronto, com as fotos.</li>" +
+      "<li>A gente confirma o pedido e passa os dados do Pix pelo WhatsApp.</li>" +
+      "<li>Pague no Pix e envie o comprovante (veja em &ldquo;Pagamento&rdquo;).</li>" +
+      "<li>Pronto: é só aguardar a entrega.</li>" +
+      "</ol></details>" +
+      '<details class="help__item" data-sec="pagamento"><summary>Pagamento</summary>' +
+      "<p>O pagamento é feito por <strong>Pix</strong>. Depois de pagar, anexe o comprovante aqui e envie para o nosso WhatsApp:</p>" +
+      '<div class="proof">' +
+      '<label class="proof__pick"><input type="file" class="proof__file" accept="image/*,application/pdf" />' +
+      '<span class="proof__btn">Escolher comprovante</span></label>' +
+      '<p class="proof__name"></p>' +
+      '<button type="button" class="proof__send" disabled>Enviar pelo WhatsApp</button>' +
+      '<p class="proof__status" role="status" aria-live="polite"></p>' +
+      "</div></details>" +
+      '<details class="help__item" data-sec="entrega"><summary>Entrega</summary>' +
+      "<p>O prazo médio para a camisa chegar é de <strong>cerca de 1 mês</strong>, contado a partir da confirmação do pagamento. É uma média e pode variar um pouco. Qualquer dúvida sobre o seu pedido, é só chamar a gente no WhatsApp.</p></details>" +
+      '<details class="help__item" data-sec="trocas"><summary>Trocas e devoluções</summary>' +
+      "<p>Não fazemos troca por tamanho, cor ou modelo, por isso confira o tamanho com calma antes de fechar o pedido.</p>" +
+      "<p>Se a camisa chegar <strong>danificada</strong>, a gente faz a devolução: assim que receber, mande fotos pelo WhatsApp e resolvemos com você.</p>" +
+      "<p>Os seus direitos previstos no Código de Defesa do Consumidor continuam valendo.</p></details>" +
+      '<details class="help__item" data-sec="duvidas"><summary>Perguntas frequentes</summary>' +
+      "<p><strong>Posso pagar no cartão?</strong><br>Hoje o pagamento é só por Pix.</p>" +
+      "<p><strong>Quanto tempo demora?</strong><br>Em média, cerca de 1 mês.</p>" +
+      "<p><strong>Posso trocar o tamanho depois?</strong><br>Não fazemos troca, então confira o tamanho antes de pedir.</p>" +
+      "<p><strong>E se chegar com defeito?</strong><br>Faz a devolução: é só mandar fotos pelo WhatsApp.</p>" +
+      "<p><strong>Como falo com vocês?</strong><br>WhatsApp (45) 99127-1005 ou Instagram @setorxi.</p></details>" +
+      '<details class="help__item" data-sec="quem-somos"><summary>Quem somos</summary>' +
+      "<p>A Setor XI nasceu na arquibancada. É lá que a torcida canta junta, sofre junta e comemora junta, e é lá que a camisa deixa de ser só roupa e vira identidade.</p>" +
+      "<p>Reunimos mantos de seleções, clubes, clássicos retrô, corta-ventos e edições especiais para quem leva o time no peito, dentro e fora do estádio. XI, como os onze que entram em campo: cada peça do catálogo é escolhida pensando em quem vive o jogo de verdade.</p>" +
+      "<p><strong>Vista o jogo. Viva o esporte.</strong></p></details>"
+    );
+  }
+
+  /* comprovante do Pix: vai direto pro WhatsApp, não passa pelo site */
+  var PROOF_TEXT = "Olá! Segue o comprovante do Pix do meu pedido na Setor XI.";
+
+  function wireProof(root) {
+    var input = root.querySelector(".proof__file");
+    if (!input) return;
+    var nameEl = root.querySelector(".proof__name");
+    var send = root.querySelector(".proof__send");
+    var status = root.querySelector(".proof__status");
+    var file = null;
+
+    input.addEventListener("change", function () {
+      file = input.files && input.files[0] ? input.files[0] : null;
+      nameEl.textContent = file ? "Arquivo: " + file.name : "";
+      send.disabled = !file;
+      status.textContent = "";
+    });
+
+    function openChat() {
+      window.open(
+        whatsappLink(PROOF_TEXT + "\n(Vou anexar o comprovante aqui na conversa.)"),
+        "_blank",
+        "noopener"
+      );
+      status.textContent =
+        "O WhatsApp abriu. Toque no clipe e anexe o arquivo \u201C" + file.name + "\u201D.";
+    }
+
+    send.addEventListener("click", function () {
+      if (!file) return;
+      var canShare = false;
+      try {
+        canShare =
+          window.matchMedia("(pointer: coarse)").matches &&
+          navigator.share &&
+          navigator.canShare &&
+          navigator.canShare({ files: [file] });
+      } catch (err) {
+        canShare = false;
+      }
+      if (!canShare) {
+        openChat();
+        return;
+      }
+      navigator
+        .share({ files: [file], text: PROOF_TEXT })
+        .then(function () {
+          status.textContent = "Comprovante enviado. Obrigado!";
+        })
+        .catch(function (err) {
+          if (err && err.name === "AbortError") return;
+          openChat();
+        });
+    });
+  }
+
+  function buildPolicy(key) {
     var root = document.createElement("div");
     root.className = "modal policy";
     root.setAttribute("role", "dialog");
     root.setAttribute("aria-modal", "true");
     root.setAttribute("aria-labelledby", "policy-title");
+    if (key === "ajuda") root.className += " help";
     root.innerHTML =
       '<div class="modal__backdrop" data-close></div>' +
       '<div class="modal__dialog">' +
       '<button type="button" class="modal__close" data-close aria-label="Fechar">&times;</button>' +
-      '<div class="modal__body policy__body">' + policyHtml() + "</div>" +
+      '<div class="modal__body policy__body">' + (key === "ajuda" ? helpHtml() : policyHtml()) + "</div>" +
       "</div>";
     root.addEventListener("click", function (e) {
       if (e.target.closest("[data-close]")) closePolicy();
     });
     document.body.appendChild(root);
+    if (key === "ajuda") wireProof(root);
     return { root: root, close: root.querySelector(".modal__close") };
   }
 
-  function openPolicy(opener) {
+  /* spec: "cookies", "ajuda" ou "ajuda:secao" (abre já naquela seção) */
+  function openPolicy(opener, spec) {
     if (policyUi) return;
+    var parts = (spec || "cookies").split(":");
+    policyKey = INFO_HASH[parts[0]] ? parts[0] : "cookies";
     policyOpener = opener || null;
-    policyUi = buildPolicy();
+    policyUi = buildPolicy(policyKey);
     document.body.classList.add("modal-open");
     policyUi.close.focus();
+    if (parts[1]) {
+      var sec = policyUi.root.querySelector('details[data-sec="' + parts[1] + '"]');
+      if (sec) {
+        policyUi.root.querySelectorAll("details").forEach(function (d) {
+          d.open = false;
+        });
+        sec.open = true;
+        sec.scrollIntoView({ block: "nearest" });
+      }
+    }
   }
 
   function closePolicy() {
@@ -5392,7 +5966,7 @@ window.SETOR_XI_PRODUCTS = [
     policyUi.root.remove();
     policyUi = null;
     document.body.classList.remove("modal-open");
-    if (location.hash === POLICY_HASH) {
+    if (location.hash === INFO_HASH[policyKey]) {
       history.replaceState(null, "", location.pathname + location.search);
     }
     if (policyOpener && policyOpener.focus) policyOpener.focus();
@@ -5413,9 +5987,11 @@ window.SETOR_XI_PRODUCTS = [
       var link = e.target.closest("[data-open-policy]");
       if (!link) return;
       e.preventDefault();
-      openPolicy(link);
+      openPolicy(link, link.getAttribute("data-open-policy"));
     });
-    if (location.hash === POLICY_HASH) openPolicy(null);
+    Object.keys(INFO_HASH).forEach(function (k) {
+      if (location.hash === INFO_HASH[k]) openPolicy(null, k);
+    });
 
     if (storageGet(COOKIE_KEY)) return;
     if (/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) return;
@@ -5427,7 +6003,7 @@ window.SETOR_XI_PRODUCTS = [
       '<p class="cookie-bar__text">Este site guarda no seu aparelho só o necessário para o carrinho funcionar. ' +
       "Não usamos cookies de publicidade nem de rastreamento.</p>" +
       '<div class="cookie-bar__actions">' +
-      '<a class="cookie-bar__more" href="' + POLICY_HASH + '" data-open-policy>Política de cookies</a>' +
+      '<a class="cookie-bar__more" href="' + INFO_HASH.cookies + '" data-open-policy="cookies">Política de cookies</a>' +
       '<button type="button" class="cookie-bar__ok">Entendi</button>' +
       "</div>";
     bar.querySelector(".cookie-bar__ok").addEventListener("click", dismissCookieBar);

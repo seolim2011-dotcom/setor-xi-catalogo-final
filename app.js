@@ -99,7 +99,7 @@
   function sizesFor(product) {
     return product && product.category === KIDS_CATEGORY ? KIDS_SIZES : SIZES;
   }
-  var SITE_URL = "https://seolim2011-dotcom.github.io/setor-xi-catalogo-final/";
+  var SITE_URL = "https://setorxi.com.br/";
   var CART_KEY = "setorxi-cart-v1";
 
   var productById = {};
@@ -556,6 +556,8 @@
       '<button type="button" class="cart__send">Enviar pedido no WhatsApp</button>' +
       '<p class="cart__status" role="status" aria-live="polite"></p>' +
       '<a class="cart__open-wa" target="_blank" rel="noopener" hidden>Abrir o WhatsApp</a>' +
+      '<p class="cart__pix">Pagamento por Pix. Depois de enviar o pedido, a gente passa os dados e você manda o comprovante.</p>' +
+      '<a class="cart__text-link" href="#ajuda" data-open-policy="ajuda:pagamento">Já pagou? Enviar comprovante</a>' +
       '<p class="cart__note"></p>' +
       '<a class="cart__text-link" target="_blank" rel="noopener">Prefere só texto? Enviar com as fotos em link</a>' +
       '<button type="button" class="cart__clear">Esvaziar carrinho</button>' +
@@ -1685,9 +1687,10 @@
      O site não usa cookies de publicidade nem de análise: só o
      localStorage essencial (carrinho e a escolha neste aviso). */
   var COOKIE_KEY = "setorxi-cookies-v1";
-  var POLICY_HASH = "#politica-de-cookies";
+  var INFO_HASH = { cookies: "#politica-de-cookies", ajuda: "#ajuda" };
   var policyUi = null;
   var policyOpener = null;
+  var policyKey = "cookies";
 
   function policyHtml() {
     return (
@@ -1707,7 +1710,7 @@
       "<h3>Dados que você envia por vontade própria</h3>" +
       "<ul>" +
       "<li><strong>Formulário de contato:</strong> nome, contato e interesse vão para uma planilha da loja (Google Planilhas, processada pelo Google) só para a gente responder você.</li>" +
-      "<li><strong>Pedido pelo WhatsApp:</strong> a mensagem é montada no seu aparelho e enviada por você mesmo, pelo WhatsApp.</li>" +
+      "<li><strong>Pedido pelo WhatsApp:</strong> a mensagem é montada no seu aparelho e enviada por você mesmo, pelo WhatsApp. O mesmo vale para o comprovante do Pix: ele vai direto para o WhatsApp, sem passar por este site.</li>" +
       "</ul>" +
       "<h3>Links para outros serviços</h3>" +
       "<p>Ao tocar nos links do WhatsApp ou do Instagram, você passa a seguir as regras de privacidade deles.</p>" +
@@ -1718,31 +1721,141 @@
     );
   }
 
-  function buildPolicy() {
+  function helpHtml() {
+    return (
+      '<span class="modal__category">Ajuda</span>' +
+      '<h2 class="modal__name" id="policy-title">Como comprar na Setor XI</h2>' +
+      '<details class="help__item" data-sec="como-comprar" open><summary>Como comprar</summary><ol>' +
+      "<li>Escolha a camisa e o tamanho e toque em &ldquo;Adicionar ao carrinho&rdquo;.</li>" +
+      "<li>No carrinho, toque em &ldquo;Enviar pedido no WhatsApp&rdquo;. O pedido já vai pronto, com as fotos.</li>" +
+      "<li>A gente confirma o pedido e passa os dados do Pix pelo WhatsApp.</li>" +
+      "<li>Pague no Pix e envie o comprovante (veja em &ldquo;Pagamento&rdquo;).</li>" +
+      "<li>Pronto: é só aguardar a entrega.</li>" +
+      "</ol></details>" +
+      '<details class="help__item" data-sec="pagamento"><summary>Pagamento</summary>' +
+      "<p>O pagamento é feito por <strong>Pix</strong>. Depois de pagar, anexe o comprovante aqui e envie para o nosso WhatsApp:</p>" +
+      '<div class="proof">' +
+      '<label class="proof__pick"><input type="file" class="proof__file" accept="image/*,application/pdf" />' +
+      '<span class="proof__btn">Escolher comprovante</span></label>' +
+      '<p class="proof__name"></p>' +
+      '<button type="button" class="proof__send" disabled>Enviar pelo WhatsApp</button>' +
+      '<p class="proof__status" role="status" aria-live="polite"></p>' +
+      "</div></details>" +
+      '<details class="help__item" data-sec="entrega"><summary>Entrega</summary>' +
+      "<p>O prazo médio para a camisa chegar é de <strong>cerca de 1 mês</strong>, contado a partir da confirmação do pagamento. É uma média e pode variar um pouco. Qualquer dúvida sobre o seu pedido, é só chamar a gente no WhatsApp.</p></details>" +
+      '<details class="help__item" data-sec="trocas"><summary>Trocas e devoluções</summary>' +
+      "<p>Não fazemos troca por tamanho, cor ou modelo, por isso confira o tamanho com calma antes de fechar o pedido.</p>" +
+      "<p>Se a camisa chegar <strong>danificada</strong>, a gente faz a devolução: assim que receber, mande fotos pelo WhatsApp e resolvemos com você.</p>" +
+      "<p>Os seus direitos previstos no Código de Defesa do Consumidor continuam valendo.</p></details>" +
+      '<details class="help__item" data-sec="duvidas"><summary>Perguntas frequentes</summary>' +
+      "<p><strong>Posso pagar no cartão?</strong><br>Hoje o pagamento é só por Pix.</p>" +
+      "<p><strong>Quanto tempo demora?</strong><br>Em média, cerca de 1 mês.</p>" +
+      "<p><strong>Posso trocar o tamanho depois?</strong><br>Não fazemos troca, então confira o tamanho antes de pedir.</p>" +
+      "<p><strong>E se chegar com defeito?</strong><br>Faz a devolução: é só mandar fotos pelo WhatsApp.</p>" +
+      "<p><strong>Como falo com vocês?</strong><br>WhatsApp (45) 99127-1005 ou Instagram @setorxi.</p></details>" +
+      '<details class="help__item" data-sec="quem-somos"><summary>Quem somos</summary>' +
+      "<p>A Setor XI nasceu na arquibancada. É lá que a torcida canta junta, sofre junta e comemora junta, e é lá que a camisa deixa de ser só roupa e vira identidade.</p>" +
+      "<p>Reunimos mantos de seleções, clubes, clássicos retrô, corta-ventos e edições especiais para quem leva o time no peito, dentro e fora do estádio. XI, como os onze que entram em campo: cada peça do catálogo é escolhida pensando em quem vive o jogo de verdade.</p>" +
+      "<p><strong>Vista o jogo. Viva o esporte.</strong></p></details>"
+    );
+  }
+
+  /* comprovante do Pix: vai direto pro WhatsApp, não passa pelo site */
+  var PROOF_TEXT = "Olá! Segue o comprovante do Pix do meu pedido na Setor XI.";
+
+  function wireProof(root) {
+    var input = root.querySelector(".proof__file");
+    if (!input) return;
+    var nameEl = root.querySelector(".proof__name");
+    var send = root.querySelector(".proof__send");
+    var status = root.querySelector(".proof__status");
+    var file = null;
+
+    input.addEventListener("change", function () {
+      file = input.files && input.files[0] ? input.files[0] : null;
+      nameEl.textContent = file ? "Arquivo: " + file.name : "";
+      send.disabled = !file;
+      status.textContent = "";
+    });
+
+    function openChat() {
+      window.open(
+        whatsappLink(PROOF_TEXT + "\n(Vou anexar o comprovante aqui na conversa.)"),
+        "_blank",
+        "noopener"
+      );
+      status.textContent =
+        "O WhatsApp abriu. Toque no clipe e anexe o arquivo \u201C" + file.name + "\u201D.";
+    }
+
+    send.addEventListener("click", function () {
+      if (!file) return;
+      var canShare = false;
+      try {
+        canShare =
+          window.matchMedia("(pointer: coarse)").matches &&
+          navigator.share &&
+          navigator.canShare &&
+          navigator.canShare({ files: [file] });
+      } catch (err) {
+        canShare = false;
+      }
+      if (!canShare) {
+        openChat();
+        return;
+      }
+      navigator
+        .share({ files: [file], text: PROOF_TEXT })
+        .then(function () {
+          status.textContent = "Comprovante enviado. Obrigado!";
+        })
+        .catch(function (err) {
+          if (err && err.name === "AbortError") return;
+          openChat();
+        });
+    });
+  }
+
+  function buildPolicy(key) {
     var root = document.createElement("div");
     root.className = "modal policy";
     root.setAttribute("role", "dialog");
     root.setAttribute("aria-modal", "true");
     root.setAttribute("aria-labelledby", "policy-title");
+    if (key === "ajuda") root.className += " help";
     root.innerHTML =
       '<div class="modal__backdrop" data-close></div>' +
       '<div class="modal__dialog">' +
       '<button type="button" class="modal__close" data-close aria-label="Fechar">&times;</button>' +
-      '<div class="modal__body policy__body">' + policyHtml() + "</div>" +
+      '<div class="modal__body policy__body">' + (key === "ajuda" ? helpHtml() : policyHtml()) + "</div>" +
       "</div>";
     root.addEventListener("click", function (e) {
       if (e.target.closest("[data-close]")) closePolicy();
     });
     document.body.appendChild(root);
+    if (key === "ajuda") wireProof(root);
     return { root: root, close: root.querySelector(".modal__close") };
   }
 
-  function openPolicy(opener) {
+  /* spec: "cookies", "ajuda" ou "ajuda:secao" (abre já naquela seção) */
+  function openPolicy(opener, spec) {
     if (policyUi) return;
+    var parts = (spec || "cookies").split(":");
+    policyKey = INFO_HASH[parts[0]] ? parts[0] : "cookies";
     policyOpener = opener || null;
-    policyUi = buildPolicy();
+    policyUi = buildPolicy(policyKey);
     document.body.classList.add("modal-open");
     policyUi.close.focus();
+    if (parts[1]) {
+      var sec = policyUi.root.querySelector('details[data-sec="' + parts[1] + '"]');
+      if (sec) {
+        policyUi.root.querySelectorAll("details").forEach(function (d) {
+          d.open = false;
+        });
+        sec.open = true;
+        sec.scrollIntoView({ block: "nearest" });
+      }
+    }
   }
 
   function closePolicy() {
@@ -1750,7 +1863,7 @@
     policyUi.root.remove();
     policyUi = null;
     document.body.classList.remove("modal-open");
-    if (location.hash === POLICY_HASH) {
+    if (location.hash === INFO_HASH[policyKey]) {
       history.replaceState(null, "", location.pathname + location.search);
     }
     if (policyOpener && policyOpener.focus) policyOpener.focus();
@@ -1771,9 +1884,11 @@
       var link = e.target.closest("[data-open-policy]");
       if (!link) return;
       e.preventDefault();
-      openPolicy(link);
+      openPolicy(link, link.getAttribute("data-open-policy"));
     });
-    if (location.hash === POLICY_HASH) openPolicy(null);
+    Object.keys(INFO_HASH).forEach(function (k) {
+      if (location.hash === INFO_HASH[k]) openPolicy(null, k);
+    });
 
     if (storageGet(COOKIE_KEY)) return;
     if (/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) return;
@@ -1785,7 +1900,7 @@
       '<p class="cookie-bar__text">Este site guarda no seu aparelho só o necessário para o carrinho funcionar. ' +
       "Não usamos cookies de publicidade nem de rastreamento.</p>" +
       '<div class="cookie-bar__actions">' +
-      '<a class="cookie-bar__more" href="' + POLICY_HASH + '" data-open-policy>Política de cookies</a>' +
+      '<a class="cookie-bar__more" href="' + INFO_HASH.cookies + '" data-open-policy="cookies">Política de cookies</a>' +
       '<button type="button" class="cookie-bar__ok">Entendi</button>' +
       "</div>";
     bar.querySelector(".cookie-bar__ok").addEventListener("click", dismissCookieBar);

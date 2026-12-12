@@ -1884,3 +1884,121 @@ html.hero-locked .cart-fab {
   scrollbar-color: #3a3a3a transparent;
   scrollbar-width: thin;
 }
+
+/* ---------- Ajuda (Como comprar, Pix, trocas, FAQ) ---------- */
+
+.help__item {
+  border-top: 1px solid var(--border);
+  padding: 4px 0;
+}
+
+.help__item:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.help__item summary {
+  cursor: pointer;
+  padding: 10px 0;
+  font-size: var(--step1);
+  font-weight: 700;
+  color: var(--white);
+  list-style-position: outside;
+}
+
+.help__item summary::marker {
+  color: var(--accent);
+}
+
+.help__item[open] summary {
+  color: var(--accent);
+}
+
+.help__item p,
+.help__item ol {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: var(--step0);
+  line-height: 1.55;
+}
+
+.help__item ol {
+  padding-left: 20px;
+}
+
+.help__item li + li {
+  margin-top: 4px;
+}
+
+.help__item strong {
+  color: var(--white);
+}
+
+.proof {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 4px 0 12px;
+}
+
+.proof__pick input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.proof__btn,
+.proof__send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.proof__btn {
+  border: 1px solid var(--border-strong);
+  color: var(--white);
+}
+
+.proof__pick input:focus-visible + .proof__btn {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.proof__send {
+  border: none;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.proof__send:disabled {
+  background: var(--surface-2);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.proof__name,
+.proof__status {
+  margin: 0;
+  font-size: var(--step-1);
+  color: var(--muted);
+  min-height: 1.2em;
+}
+
+.proof__status {
+  color: var(--accent);
+}
+
+.cart__pix {
+  margin: 0;
+  font-size: var(--step-1);
+  line-height: 1.4;
+  color: var(--muted);
+}
