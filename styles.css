@@ -3356,3 +3356,41 @@ html.hero-locked .cart-fab {
     font-size: 0.66rem;
   }
 }
+
+/* ---------- Frete ---------- */
+
+.cart__ship {
+  margin: 0;
+  font-size: var(--step-1);
+  color: var(--muted);
+}
+
+.cart__ship.is-free {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.cart__ship[hidden] {
+  display: none;
+}
+
+.modal__order-note {
+  margin: 4px 0 0;
+  padding: 10px 12px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 10px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* painel com 5 filtros (time, modelo, época, preço, ordenar) */
+.filters-panel {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+  .filters-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

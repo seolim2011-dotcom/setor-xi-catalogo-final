@@ -33,6 +33,21 @@
      riscados, desconto do carrinho e da mensagem do WhatsApp). */
   var PROMO = { on: true, rate: 0.1, rateMulti: 0.15, minQty: 2 };
 
+  /* Frete: valor fixo, grátis quando o total dos produtos (já com o desconto
+     da promoção) chega em freeFrom. Tudo é sob encomenda (prazo médio ~1 mês). */
+  var SHIPPING = { on: true, fee: 20, freeFrom: 300 };
+
+  function shippingText() {
+    return (
+      "Frete " + BRL.format(SHIPPING.fee) + " (grátis acima de " +
+      BRL.format(SHIPPING.freeFrom) + ")"
+    );
+  }
+
+  function orderNoteText() {
+    return "Sob encomenda: chega em cerca de 1 mês. " + (SHIPPING.on ? shippingText() + "." : "");
+  }
+
   function promoRate(qty) {
     if (!PROMO.on) return 0;
     return qty >= PROMO.minQty ? PROMO.rateMulti : PROMO.rate;
@@ -185,6 +200,7 @@
       '<button type="button" class="modal__guide" data-open-policy="tamanhos">Guia de tamanhos</button></div>' +
       '<div class="modal__sizes-list"></div>' +
       "</div>" +
+      '<p class="modal__order-note">' + orderNoteText() + "</p>" +
       '<div class="modal__actions">' +
       '<button type="button" class="modal__add">Adicionar ao carrinho</button>' +
       '<button type="button" class="modal__view-cart" hidden>Ver carrinho</button>' +
@@ -517,8 +533,23 @@
     var label;
     if (total > 0) label = BRL.format(total) + (toQuote ? " + itens a combinar" : "");
     else label = "a combinar";
+    var shipping = 0;
+    var missingForFree = 0;
+    if (SHIPPING.on && total > 0) {
+      if (total < SHIPPING.freeFrom) {
+        shipping = SHIPPING.fee;
+        missingForFree = Math.round((SHIPPING.freeFrom - total) * 100) / 100;
+      }
+    }
+    var grand = Math.round((total + shipping) * 100) / 100;
+    var grandLabel =
+      total > 0 ? BRL.format(grand) + (toQuote ? " + itens a combinar" : "") : "a combinar";
     return {
       label: label,
+      grandLabel: grandLabel,
+      shipping: shipping,
+      missingForFree: missingForFree,
+      hasShipping: SHIPPING.on && total > 0,
       qty: qty,
       rate: rate,
       sum: sum,
@@ -579,7 +610,13 @@
         "Desconto da promoção (" + pct(totals.rate) + "): -" + BRL.format(totals.discount)
       );
     }
-    lines.push("Total: " + totals.label);
+    if (totals.hasShipping) {
+      lines.push("Produtos: " + totals.label);
+      lines.push("Frete: " + (totals.shipping > 0 ? BRL.format(totals.shipping) : "grátis"));
+      lines.push("Total com frete: " + totals.grandLabel);
+    } else {
+      lines.push("Total: " + totals.label);
+    }
     return lines.join("\n");
   }
 
@@ -611,6 +648,7 @@
       '<div class="cart__body"></div>' +
       '<footer class="cart__foot" hidden>' +
       '<p class="cart__promo"></p>' +
+      '<p class="cart__ship"></p>' +
       '<p class="cart__total"></p>' +
       '<button type="button" class="cart__send">Enviar pedido no WhatsApp</button>' +
       '<p class="cart__status" role="status" aria-live="polite"></p>' +
@@ -632,6 +670,7 @@
       foot: root.querySelector(".cart__foot"),
       promo: root.querySelector(".cart__promo"),
       total: root.querySelector(".cart__total"),
+      ship: root.querySelector(".cart__ship"),
       send: root.querySelector(".cart__send"),
       status: root.querySelector(".cart__status"),
       openWa: root.querySelector(".cart__open-wa"),
@@ -1002,7 +1041,19 @@
     var totals = cartTotals();
     cartUi.promo.textContent = cartPromoText(totals);
     cartUi.promo.hidden = !PROMO.on;
-    cartUi.total.textContent = "Total: " + totals.label;
+    if (totals.hasShipping) {
+      cartUi.ship.hidden = false;
+      cartUi.ship.classList.toggle("is-free", totals.shipping === 0);
+      cartUi.ship.textContent =
+        totals.shipping === 0
+          ? "Frete grátis!"
+          : "Frete: " + BRL.format(totals.shipping) + ". Faltam " +
+            BRL.format(totals.missingForFree) + " para o frete grátis.";
+      cartUi.total.textContent = "Total com frete: " + totals.grandLabel;
+    } else {
+      cartUi.ship.hidden = true;
+      cartUi.total.textContent = "Total: " + totals.label;
+    }
     cartUi.textLink.href = whatsappLink(cartMessage(true));
     var canShare = canShareFiles();
     cartUi.note.textContent = canShare ? NOTE_SHARE : canCopyImage() ? NOTE_COPY : NOTE_LINK;
@@ -1266,7 +1317,36 @@
   }
 
   /* --- Filtros (time, modelo, preço) e ordenação --- */
-  var filterState = { team: "", type: "", price: "", sort: "az" };
+  var filterState = { team: "", type: "", era: "", price: "", sort: "az" };
+  /* Época: temporada atual, recentes e décadas (do ano que aparece no nome) */
+  var ERA_ORDER = [
+    "Temporada atual (2026/27)",
+    "Recentes (2020 a 2025)",
+    "Anos 2010",
+    "Anos 2000",
+    "Anos 90",
+    "Anos 80",
+    "Anos 70 e antes"
+  ];
+
+  function eraOf(name) {
+    var m = /(?:^|\s)(\d{4})(?:\/\d{2,4})?(?=\s|$)/.exec(name);
+    if (!m) {
+      /* "GrÃªmio â€” Anos 90": a dÃ©cada jÃ¡ vem escrita no nome */
+      var d = /Anos\s+(\d0)\b/.exec(name);
+      if (!d) return "";
+      var dec = d[1] === "00" ? "Anos 2000" : "Anos " + d[1];
+      return ERA_ORDER.indexOf(dec) === -1 ? "" : dec;
+    }
+    var y = parseInt(m[1], 10);
+    if (y >= 2026) return ERA_ORDER[0];
+    if (y >= 2020) return ERA_ORDER[1];
+    if (y >= 2010) return ERA_ORDER[2];
+    if (y >= 2000) return ERA_ORDER[3];
+    if (y >= 1990) return ERA_ORDER[4];
+    if (y >= 1980) return ERA_ORDER[5];
+    return ERA_ORDER[6];
+  }
   var PRICE_BUCKETS = [
     { id: "ate150", label: "Até R$ 150", test: function (p) { return p <= 150; } },
     { id: "151-200", label: "R$ 151 a R$ 200", test: function (p) { return p > 150 && p <= 200; } },
@@ -1303,7 +1383,7 @@
     else if (/^fora/.test(tail)) type = "Fora";
     else if (/^terceira/.test(tail)) type = "Terceira";
     else if (/manga longa/.test(tail)) type = "Manga longa";
-    cached = { team: team, type: type };
+    cached = { team: team, type: type, era: eraOf(name) };
     productMeta[product.id] = cached;
     return cached;
   }
@@ -1325,6 +1405,7 @@
     var meta = metaOf(product);
     if (filterState.team && meta.team !== filterState.team) return false;
     if (filterState.type && meta.type !== filterState.type) return false;
+    if (filterState.era && meta.era !== filterState.era) return false;
     return priceMatches(product, filterState.price);
   }
 
@@ -1332,6 +1413,7 @@
     return (
       (filterState.team ? 1 : 0) +
       (filterState.type ? 1 : 0) +
+      (filterState.era ? 1 : 0) +
       (filterState.price ? 1 : 0) +
       (filterState.sort !== "az" ? 1 : 0)
     );
@@ -1408,6 +1490,14 @@
         return optionHtml(t, t + " (" + types[t] + ")", t === filterState.type);
       }).join("");
 
+    var eras = countBy(scope, function (p) { return metaOf(p).era; });
+    if (filterState.era && !eras[filterState.era]) filterState.era = "";
+    fp.era.innerHTML =
+      optionHtml("", "Todas", !filterState.era) +
+      ERA_ORDER.filter(function (e) { return eras[e]; }).map(function (e) {
+        return optionHtml(e, e + " (" + eras[e] + ")", e === filterState.era);
+      }).join("");
+
     var priced = {};
     scope.forEach(function (p) {
       if (typeof p.price !== "number") priced[PRICE_TBD] = (priced[PRICE_TBD] || 0) + 1;
@@ -1445,11 +1535,13 @@
     filtersPanel.innerHTML =
       '<div class="fp__field"><label for="fp-team">Time ou seleção</label><select id="fp-team"></select></div>' +
       '<div class="fp__field"><label for="fp-type">Modelo</label><select id="fp-type"></select></div>' +
+      '<div class="fp__field"><label for="fp-era">Época</label><select id="fp-era"></select></div>' +
       '<div class="fp__field"><label for="fp-price">Preço</label><select id="fp-price"></select></div>' +
       '<div class="fp__field"><label for="fp-sort">Ordenar por</label><select id="fp-sort"></select></div>' +
       '<button type="button" class="fp__clear" hidden>Limpar filtros</button>';
     fp.team = filtersPanel.querySelector("#fp-team");
     fp.type = filtersPanel.querySelector("#fp-type");
+    fp.era = filtersPanel.querySelector("#fp-era");
     fp.price = filtersPanel.querySelector("#fp-price");
     fp.sort = filtersPanel.querySelector("#fp-sort");
     fp.clear = filtersPanel.querySelector(".fp__clear");
@@ -1463,16 +1555,17 @@
     function onChange() {
       filterState.team = fp.team.value;
       filterState.type = fp.type.value;
+      filterState.era = fp.era.value;
       filterState.price = fp.price.value;
       filterState.sort = fp.sort.value;
       syncFilterBadge();
       renderGrid(false);
     }
-    [fp.team, fp.type, fp.price, fp.sort].forEach(function (el) {
+    [fp.team, fp.type, fp.era, fp.price, fp.sort].forEach(function (el) {
       el.addEventListener("change", onChange);
     });
     fp.clear.addEventListener("click", function () {
-      filterState = { team: "", type: "", price: "", sort: "az" };
+      filterState = { team: "", type: "", era: "", price: "", sort: "az" };
       refreshFilterOptions();
       renderGrid(false);
     });
@@ -2073,14 +2166,21 @@
       '<p class="proof__status" role="status" aria-live="polite"></p>' +
       "</div></details>" +
       '<details class="help__item" data-sec="entrega"><summary>Entrega</summary>' +
-      "<p>O prazo médio para a camisa chegar é de <strong>cerca de 1 mês</strong>, contado a partir da confirmação do pagamento. É uma média e pode variar um pouco. Qualquer dúvida sobre o seu pedido, é só chamar a gente no WhatsApp.</p></details>" +
+      "<p>Todas as camisas são <strong>sob encomenda</strong>. O prazo médio para chegar é de <strong>cerca de 1 mês</strong>, contado a partir da confirmação do pagamento. É uma média e pode variar um pouco.</p>" +
+      (SHIPPING.on
+        ? "<p><strong>Frete:</strong> " + BRL.format(SHIPPING.fee) + " fixo. Se o total das camisas (já com o desconto da promoção) passar de " + BRL.format(SHIPPING.freeFrom) + ", o frete é <strong>grátis</strong>.</p>"
+        : "") +
+      "<p>Qualquer dúvida sobre o seu pedido, é só chamar a gente no WhatsApp.</p></details>" +
       '<details class="help__item" data-sec="trocas"><summary>Trocas e devoluções</summary>' +
       "<p>Não fazemos troca por tamanho, cor ou modelo, por isso confira o tamanho com calma antes de fechar o pedido.</p>" +
       "<p>Se a camisa chegar <strong>danificada</strong>, a gente faz a devolução: assim que receber, mande fotos pelo WhatsApp e resolvemos com você.</p>" +
       "<p>Os seus direitos previstos no Código de Defesa do Consumidor continuam valendo.</p></details>" +
       '<details class="help__item" data-sec="duvidas"><summary>Perguntas frequentes</summary>' +
       "<p><strong>Posso pagar no cartão?</strong><br>Hoje o pagamento é só por Pix.</p>" +
-      "<p><strong>Quanto tempo demora?</strong><br>Em média, cerca de 1 mês.</p>" +
+      "<p><strong>Quanto tempo demora?</strong><br>Todas as camisas são sob encomenda. Em média, cerca de 1 mês.</p>" +
+      (SHIPPING.on
+        ? "<p><strong>Quanto é o frete?</strong><br>" + BRL.format(SHIPPING.fee) + " fixo, e grátis quando o total passa de " + BRL.format(SHIPPING.freeFrom) + ".</p>"
+        : "") +
       "<p><strong>Posso trocar o tamanho depois?</strong><br>Não fazemos troca, então confira o tamanho antes de pedir.</p>" +
       "<p><strong>E se chegar com defeito?</strong><br>Faz a devolução: é só mandar fotos pelo WhatsApp.</p>" +
       "<p><strong>Qual tamanho escolher?</strong><br>Veja o <a href=\"#guia-de-tamanhos\" data-open-policy=\"tamanhos\">guia de tamanhos</a> com as medidas de cada modelo.</p>" +
@@ -2277,6 +2377,14 @@
       "<h3>Mudanças nesta política</h3>" +
       "<p>Se algo mudar, atualizamos esta página e a data no topo.</p>"
     );
+  }
+
+  /* Textos do site que citam o frete (vêm de SHIPPING, um lugar só) */
+  function initShippingTexts() {
+    if (!SHIPPING.on) return;
+    document.querySelectorAll("[data-perk=frete]").forEach(function (el) {
+      el.textContent = "Frete grátis acima de " + BRL.format(SHIPPING.freeFrom).replace(",00", "");
+    });
   }
 
   /* Menu do topo: abre a categoria e rola até o catálogo */
@@ -2576,6 +2684,7 @@
   initCookies();
   initReviews();
   initSiteNav();
+  initShippingTexts();
   initHeroFeature();
   modal.share.addEventListener("click", shareProduct);
   window.addEventListener("hashchange", openFromHash);
