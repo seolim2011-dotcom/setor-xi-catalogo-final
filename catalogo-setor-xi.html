@@ -3021,6 +3021,179 @@ html.hero-locked .cart-fab {
     var(--black);
 }
 
+/* ---------- Carrossel giratório do hero ---------- */
+
+.hero__feature {
+  --slide: clamp(220px, calc(100dvh - 430px), 300px);
+  max-width: 480px;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.hero__stage {
+  position: relative;
+  height: calc(var(--slide) + 6px);
+  perspective: 1100px;
+}
+
+.hero__slide {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--slide);
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  background: var(--surface-2);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) scale(0.4);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.6s ease, filter 0.6s ease, border-color 0.3s ease;
+}
+
+.hero__slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__slide[data-o="0"] {
+  z-index: 5;
+  opacity: 1;
+  pointer-events: auto;
+  border-color: rgba(31, 221, 109, 0.55);
+  transform: translateX(-50%) scale(1);
+}
+
+.hero__slide[data-o="-1"],
+.hero__slide[data-o="1"] {
+  z-index: 4;
+  opacity: 0.8;
+  pointer-events: auto;
+  filter: brightness(0.55);
+}
+
+.hero__slide[data-o="-1"] {
+  transform: translateX(calc(-50% - var(--slide) * 0.62)) scale(0.74) rotateY(24deg);
+}
+
+.hero__slide[data-o="1"] {
+  transform: translateX(calc(-50% + var(--slide) * 0.62)) scale(0.74) rotateY(-24deg);
+}
+
+.hero__slide[data-o="-2"],
+.hero__slide[data-o="2"] {
+  z-index: 3;
+  opacity: 0.4;
+  filter: brightness(0.4);
+}
+
+.hero__slide[data-o="-2"] {
+  transform: translateX(calc(-50% - var(--slide) * 1.02)) scale(0.54) rotateY(32deg);
+}
+
+.hero__slide[data-o="2"] {
+  transform: translateX(calc(-50% + var(--slide) * 1.02)) scale(0.54) rotateY(-32deg);
+}
+
+.hero__slide[data-o="-1"]:hover,
+.hero__slide[data-o="1"]:hover {
+  filter: brightness(0.8);
+}
+
+.hero__caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.hero__caption .hero__feature-name {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.hero__caption .hero__feature-price {
+  justify-content: center;
+}
+
+.hero__dots {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.hero__dot span {
+  display: none;
+}
+
+.hero__dot i {
+  width: 14px;
+}
+
+.hero__dot.is-active i {
+  width: 30px;
+}
+
+@media (max-width: 900px) {
+  .hero__feature {
+    --slide: 92px;
+    max-width: none;
+    gap: 8px;
+  }
+
+  .hero__stage {
+    height: calc(var(--slide) + 4px);
+  }
+
+  .hero__slide {
+    border-radius: 14px;
+  }
+
+  .hero__caption {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px 10px;
+  }
+
+  .hero__caption .hero__feature-tag {
+    display: none;
+  }
+
+  .hero__caption .hero__feature-name {
+    font-size: 0.95rem;
+  }
+
+  .hero__dots {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__slide {
+    transition: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero__dots {
+    display: none;
+  }
+
+  .hero__perks {
+    display: none;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -3069,15 +3242,13 @@ html.hero-locked .cart-fab {
         </ul>
       </div>
       <div class="hero__feature" id="hero-feature" hidden>
-        <button type="button" class="hero__feature-card" aria-label="Ver a camisa em destaque">
-          <img class="hero__feature-img" alt="" width="900" height="900" decoding="async" />
-          <span class="hero__feature-cap">
-            <span class="hero__feature-tag">Destaque</span>
-            <strong class="hero__feature-name"></strong>
-            <span class="hero__feature-price"></span>
-          </span>
-        </button>
-        <div class="hero__dots" role="group" aria-label="Camisas em destaque"></div>
+        <div class="hero__stage" role="group" aria-label="Camisas em destaque"></div>
+        <div class="hero__caption" aria-live="polite">
+          <span class="hero__feature-tag">Destaque</span>
+          <strong class="hero__feature-name"></strong>
+          <span class="hero__feature-price"></span>
+        </div>
+        <div class="hero__dots" role="group" aria-label="Escolher camisa"></div>
       </div>
     </div>
     <a class="hero__scroll" href="#catalogo" aria-label="Ir para o catálogo">
@@ -7357,13 +7528,19 @@ window.SETOR_XI_PRODUCTS = [
     });
   }
 
-  /* Destaque do hero: gira entre algumas camisas e abre a telinha ao tocar */
+  /* Carrossel do hero: as camisas giram sozinhas (a do meio é a ativa).
+     Toque/clique numa lateral traz ela pro centro; na do meio abre a telinha. */
   var FEATURED_IDS = [
     "selecao-argentina-casa",
     "clube-real-madrid-casa",
     "clube-flamengo-casa",
-    "retro-brasil-1994"
+    "retro-brasil-1994",
+    "selecao-brasil-fora",
+    "clube-barcelona-casa",
+    "retro-brasil-2002r",
+    "selecao-espanha-casa"
   ];
+  var HERO_SPIN_MS = 3200;
 
   function initHeroFeature() {
     var box = document.getElementById("hero-feature");
@@ -7371,47 +7548,72 @@ window.SETOR_XI_PRODUCTS = [
     var list = FEATURED_IDS.map(function (id) {
       return productById[id];
     }).filter(Boolean);
-    if (!list.length) return;
+    if (list.length < 3) return;
 
-    var card = box.querySelector(".hero__feature-card");
-    var img = box.querySelector(".hero__feature-img");
+    var stage = box.querySelector(".hero__stage");
     var nameEl = box.querySelector(".hero__feature-name");
     var priceEl = box.querySelector(".hero__feature-price");
     var dotsEl = box.querySelector(".hero__dots");
+    var n = list.length;
     var idx = 0;
     var timer = null;
+    var slides = [];
     var dots = [];
 
     list.forEach(function (p, i) {
       var b = document.createElement("button");
       b.type = "button";
-      b.className = "hero__dot";
-      b.setAttribute("aria-label", "Destaque " + (i + 1) + ": " + p.name);
-      b.innerHTML = "<span>0" + (i + 1) + "</span><i></i>";
+      b.className = "hero__slide";
+      b.setAttribute("aria-label", p.name);
+      var im = document.createElement("img");
+      im.alt = "Camisa " + p.name;
+      im.width = 460;
+      im.height = 460;
+      im.decoding = "async";
+      im.loading = i < 3 ? "eager" : "lazy";
+      setCardImage(im, p);
+      im.sizes = "(max-width: 900px) 120px, 320px";
+      b.appendChild(im);
       b.addEventListener("click", function () {
+        if (i === idx) {
+          openProduct(p);
+        } else {
+          show(i);
+          restart();
+        }
+      });
+      stage.appendChild(b);
+      slides.push(b);
+
+      var d = document.createElement("button");
+      d.type = "button";
+      d.className = "hero__dot";
+      d.setAttribute("aria-label", "Camisa " + (i + 1) + ": " + p.name);
+      d.innerHTML = "<span>" + (i < 9 ? "0" : "") + (i + 1) + "</span><i></i>";
+      d.addEventListener("click", function () {
         show(i);
         restart();
       });
-      dotsEl.appendChild(b);
-      dots.push(b);
+      dotsEl.appendChild(d);
+      dots.push(d);
     });
 
     function show(i) {
-      idx = i;
-      var p = list[i];
-      img.classList.add("is-out");
-      window.setTimeout(function () {
-        if (idx !== i) return;
-        img.src = imageUrl(p);
-        img.alt = "Camisa " + p.name;
-        nameEl.textContent = p.name;
-        priceEl.textContent = "";
-        if (typeof p.price === "number") fillPrice(priceEl, p.price);
-        img.classList.remove("is-out");
-      }, i === 0 && !img.getAttribute("src") ? 0 : 180);
-      dots.forEach(function (d, k) {
-        d.classList.toggle("is-active", k === i);
+      idx = (i + n) % n;
+      slides.forEach(function (s, k) {
+        var o = k - idx;
+        if (o > n / 2) o -= n;
+        if (o < -n / 2) o += n;
+        s.setAttribute("data-o", Math.abs(o) > 2 ? "far" : String(o));
+        s.tabIndex = o === 0 ? 0 : -1;
       });
+      dots.forEach(function (d, k) {
+        d.classList.toggle("is-active", k === idx);
+      });
+      var p = list[idx];
+      nameEl.textContent = p.name;
+      priceEl.textContent = "";
+      if (typeof p.price === "number") fillPrice(priceEl, p.price);
     }
 
     function restart() {
@@ -7419,19 +7621,38 @@ window.SETOR_XI_PRODUCTS = [
       timer = null;
       if (prefersReducedMotion) return;
       timer = window.setInterval(function () {
-        if (!modal.root.hidden || document.hidden) return;
-        show((idx + 1) % list.length);
-      }, 5500);
+        if (!modal.root.hidden || document.hidden || box.matches(":hover")) return;
+        show(idx + 1);
+      }, HERO_SPIN_MS);
     }
 
-    card.addEventListener("click", function () {
-      openProduct(list[idx]);
-    });
+    /* arrastar de lado no celular */
+    var startX = null;
+    stage.addEventListener(
+      "touchstart",
+      function (e) {
+        startX = e.touches[0].clientX;
+      },
+      { passive: true }
+    );
+    stage.addEventListener(
+      "touchend",
+      function (e) {
+        if (startX === null) return;
+        var dx = e.changedTouches[0].clientX - startX;
+        startX = null;
+        if (Math.abs(dx) > 34) {
+          show(idx + (dx < 0 ? 1 : -1));
+          restart();
+        }
+      },
+      { passive: true }
+    );
+
     box.hidden = false;
     show(0);
     restart();
   }
-
   /* Avaliações: só entram depoimentos REAIS, com autorização de quem escreveu.
      Formato: { nome: "Maria", cidade: "Curitiba", texto: "...", data: "dez/2026" }
      Com a lista vazia a seção não aparece. */

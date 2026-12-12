@@ -2200,13 +2200,19 @@
     });
   }
 
-  /* Destaque do hero: gira entre algumas camisas e abre a telinha ao tocar */
+  /* Carrossel do hero: as camisas giram sozinhas (a do meio é a ativa).
+     Toque/clique numa lateral traz ela pro centro; na do meio abre a telinha. */
   var FEATURED_IDS = [
     "selecao-argentina-casa",
     "clube-real-madrid-casa",
     "clube-flamengo-casa",
-    "retro-brasil-1994"
+    "retro-brasil-1994",
+    "selecao-brasil-fora",
+    "clube-barcelona-casa",
+    "retro-brasil-2002r",
+    "selecao-espanha-casa"
   ];
+  var HERO_SPIN_MS = 3200;
 
   function initHeroFeature() {
     var box = document.getElementById("hero-feature");
@@ -2214,47 +2220,72 @@
     var list = FEATURED_IDS.map(function (id) {
       return productById[id];
     }).filter(Boolean);
-    if (!list.length) return;
+    if (list.length < 3) return;
 
-    var card = box.querySelector(".hero__feature-card");
-    var img = box.querySelector(".hero__feature-img");
+    var stage = box.querySelector(".hero__stage");
     var nameEl = box.querySelector(".hero__feature-name");
     var priceEl = box.querySelector(".hero__feature-price");
     var dotsEl = box.querySelector(".hero__dots");
+    var n = list.length;
     var idx = 0;
     var timer = null;
+    var slides = [];
     var dots = [];
 
     list.forEach(function (p, i) {
       var b = document.createElement("button");
       b.type = "button";
-      b.className = "hero__dot";
-      b.setAttribute("aria-label", "Destaque " + (i + 1) + ": " + p.name);
-      b.innerHTML = "<span>0" + (i + 1) + "</span><i></i>";
+      b.className = "hero__slide";
+      b.setAttribute("aria-label", p.name);
+      var im = document.createElement("img");
+      im.alt = "Camisa " + p.name;
+      im.width = 460;
+      im.height = 460;
+      im.decoding = "async";
+      im.loading = i < 3 ? "eager" : "lazy";
+      setCardImage(im, p);
+      im.sizes = "(max-width: 900px) 120px, 320px";
+      b.appendChild(im);
       b.addEventListener("click", function () {
+        if (i === idx) {
+          openProduct(p);
+        } else {
+          show(i);
+          restart();
+        }
+      });
+      stage.appendChild(b);
+      slides.push(b);
+
+      var d = document.createElement("button");
+      d.type = "button";
+      d.className = "hero__dot";
+      d.setAttribute("aria-label", "Camisa " + (i + 1) + ": " + p.name);
+      d.innerHTML = "<span>" + (i < 9 ? "0" : "") + (i + 1) + "</span><i></i>";
+      d.addEventListener("click", function () {
         show(i);
         restart();
       });
-      dotsEl.appendChild(b);
-      dots.push(b);
+      dotsEl.appendChild(d);
+      dots.push(d);
     });
 
     function show(i) {
-      idx = i;
-      var p = list[i];
-      img.classList.add("is-out");
-      window.setTimeout(function () {
-        if (idx !== i) return;
-        img.src = imageUrl(p);
-        img.alt = "Camisa " + p.name;
-        nameEl.textContent = p.name;
-        priceEl.textContent = "";
-        if (typeof p.price === "number") fillPrice(priceEl, p.price);
-        img.classList.remove("is-out");
-      }, i === 0 && !img.getAttribute("src") ? 0 : 180);
-      dots.forEach(function (d, k) {
-        d.classList.toggle("is-active", k === i);
+      idx = (i + n) % n;
+      slides.forEach(function (s, k) {
+        var o = k - idx;
+        if (o > n / 2) o -= n;
+        if (o < -n / 2) o += n;
+        s.setAttribute("data-o", Math.abs(o) > 2 ? "far" : String(o));
+        s.tabIndex = o === 0 ? 0 : -1;
       });
+      dots.forEach(function (d, k) {
+        d.classList.toggle("is-active", k === idx);
+      });
+      var p = list[idx];
+      nameEl.textContent = p.name;
+      priceEl.textContent = "";
+      if (typeof p.price === "number") fillPrice(priceEl, p.price);
     }
 
     function restart() {
@@ -2262,19 +2293,38 @@
       timer = null;
       if (prefersReducedMotion) return;
       timer = window.setInterval(function () {
-        if (!modal.root.hidden || document.hidden) return;
-        show((idx + 1) % list.length);
-      }, 5500);
+        if (!modal.root.hidden || document.hidden || box.matches(":hover")) return;
+        show(idx + 1);
+      }, HERO_SPIN_MS);
     }
 
-    card.addEventListener("click", function () {
-      openProduct(list[idx]);
-    });
+    /* arrastar de lado no celular */
+    var startX = null;
+    stage.addEventListener(
+      "touchstart",
+      function (e) {
+        startX = e.touches[0].clientX;
+      },
+      { passive: true }
+    );
+    stage.addEventListener(
+      "touchend",
+      function (e) {
+        if (startX === null) return;
+        var dx = e.changedTouches[0].clientX - startX;
+        startX = null;
+        if (Math.abs(dx) > 34) {
+          show(idx + (dx < 0 ? 1 : -1));
+          restart();
+        }
+      },
+      { passive: true }
+    );
+
     box.hidden = false;
     show(0);
     restart();
   }
-
   /* Avaliações: só entram depoimentos REAIS, com autorização de quem escreveu.
      Formato: { nome: "Maria", cidade: "Curitiba", texto: "...", data: "dez/2026" }
      Com a lista vazia a seção não aparece. */
