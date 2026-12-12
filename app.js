@@ -178,6 +178,9 @@
       '<div class="modal__backdrop" data-close></div>' +
       '<div class="modal__dialog">' +
       '<button type="button" class="modal__close" data-close aria-label="Fechar">&times;</button>' +
+      '<button type="button" class="modal__share" aria-label="Compartilhar esta camisa">' +
+      '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"/></svg></button>' +
+      '<span class="modal__share-tip" role="status" aria-live="polite"></span>' +
       '<div class="modal__media">' +
       '<img class="modal__media-img" alt="" decoding="async" />' +
       '<div class="modal__thumbs" hidden></div>' +
@@ -231,6 +234,8 @@
       status: root.querySelector(".modal__add-status"),
       cta: root.querySelector(".modal__cta"),
       close: root.querySelector(".modal__close"),
+      share: root.querySelector(".modal__share"),
+      shareTip: root.querySelector(".modal__share-tip"),
     };
   }
 
@@ -334,15 +339,75 @@
     setAddStatus("", false);
     modal.cta.href = whatsappLink(productMessage(product, null));
 
+    modal.shareTip.textContent = "";
     lastFocused = document.activeElement;
     modal.root.hidden = false;
     document.body.classList.add("modal-open");
     modal.close.focus();
+    try {
+      history.replaceState(null, "", PRODUCT_HASH + product.id);
+    } catch (err) {
+      /* sem history API: o link só não fica na barra de endereço */
+    }
+  }
+
+  /* Link próprio da camisa: página estática em /p/<id>/ (com foto e preço
+     na prévia do WhatsApp/Instagram) que abre direto na telinha dela. */
+  var PRODUCT_HASH = "#produto=";
+
+  function productPageUrl(product) {
+    return SITE_URL + "p/" + product.id + "/";
+  }
+
+  function shareProduct() {
+    if (!currentProduct) return;
+    var product = currentProduct;
+    var url = productPageUrl(product);
+    var tip = modal.shareTip;
+    if (navigator.share) {
+      navigator
+        .share({ title: product.name + " \u2014 Setor XI", url: url })
+        .catch(function () {
+          /* a pessoa fechou a janela de compartilhar */
+        });
+      return;
+    }
+    var done = function (ok) {
+      tip.textContent = ok ? "Link copiado!" : "Não deu para copiar o link.";
+      window.setTimeout(function () {
+        tip.textContent = "";
+      }, 2500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(
+        function () {
+          done(true);
+        },
+        function () {
+          done(false);
+        }
+      );
+    } else {
+      done(false);
+    }
+  }
+
+  function openFromHash() {
+    if (location.hash.indexOf(PRODUCT_HASH) !== 0) return;
+    var product = productById[decodeURIComponent(location.hash.slice(PRODUCT_HASH.length))];
+    if (product && modal.root.hidden) openProduct(product);
   }
 
   function closeProduct(keepFocus) {
     modal.root.hidden = true;
     document.body.classList.remove("modal-open");
+    if (location.hash.indexOf(PRODUCT_HASH) === 0) {
+      try {
+        history.replaceState(null, "", location.pathname + location.search);
+      } catch (err) {
+        /* nada a fazer */
+      }
+    }
     if (!keepFocus && lastFocused && lastFocused.focus) lastFocused.focus();
   }
 
@@ -2175,4 +2240,7 @@
   initSurvey();
   initPromoBar();
   initCookies();
+  modal.share.addEventListener("click", shareProduct);
+  window.addEventListener("hashchange", openFromHash);
+  openFromHash();
 })();

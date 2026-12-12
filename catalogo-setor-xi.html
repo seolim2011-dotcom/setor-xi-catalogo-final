@@ -2183,6 +2183,115 @@ html.hero-locked .cart-fab {
   }
 }
 
+/* ---------- Compartilhar a camisa (link próprio) ---------- */
+
+.modal__share {
+  position: absolute;
+  top: 10px;
+  right: 58px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.5);
+  color: var(--white);
+  cursor: pointer;
+}
+
+.modal__share:hover {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.modal__share-tip {
+  position: absolute;
+  top: 56px;
+  right: 12px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: var(--step-1);
+  font-weight: 700;
+}
+
+.modal__share-tip:empty {
+  display: none;
+}
+
+/* ---------- Página própria da camisa (p/<id>/) ---------- */
+
+.pp {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+  padding-top: 36px;
+  padding-bottom: 72px;
+}
+
+.pp__media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.pp__info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pp__name {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.pp__price {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.pp__text {
+  margin: 0;
+  color: var(--muted);
+}
+
+.pp__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.pp__back {
+  margin: 8px 0 0;
+}
+
+.pp__back a {
+  color: var(--muted);
+  text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+  .pp {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-top: 20px;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -2241,341 +2350,341 @@ html.hero-locked .cart-fab {
     </p>
       <h2>Camisas de Seleção</h2>
       <ul>
-        <li>Alemanha 2026/27 — Casa - R$ 195,00</li>
-        <li>Alemanha 2026/27 — Fora - R$ 195,00</li>
-        <li>Argentina 2026/27 — Casa - R$ 195,00</li>
-        <li>Argentina 2026/27 — Fora - R$ 195,00</li>
-        <li>Bélgica 2026/27 — Casa - R$ 195,00</li>
-        <li>Brasil 2026/27 — Manga Longa - R$ 195,00</li>
-        <li>Cabo Verde 2026/27 — Casa - R$ 195,00</li>
-        <li>Espanha 2026/27 — Casa - R$ 195,00</li>
-        <li>Espanha 2026/27 — Fora - R$ 195,00</li>
-        <li>França 2026/27 — Casa - R$ 195,00</li>
-        <li>França 2026/27 — Fora - R$ 195,00</li>
-        <li>Argélia 2026/27 — Casa - R$ 195,00</li>
-        <li>Argélia 2026/27 — Fora - R$ 195,00</li>
-        <li>Austrália 2026/27 — Casa - R$ 195,00</li>
-        <li>Austrália 2026/27 — Fora - R$ 195,00</li>
-        <li>Áustria 2026/27 — Casa - R$ 195,00</li>
-        <li>Bélgica 2026/27 — Fora - R$ 195,00</li>
-        <li>Bósnia 2026/27 — Casa - R$ 195,00</li>
-        <li>Bósnia 2026/27 — Fora - R$ 195,00</li>
-        <li>Brasil 2026/27 — Fora - R$ 195,00</li>
-        <li>Brasil 2026/27 — Terceira - R$ 195,00</li>
-        <li>Canadá 2026/27 — Casa - R$ 195,00</li>
-        <li>Colômbia 2026/27 — Casa - R$ 195,00</li>
-        <li>Colômbia 2026/27 — Fora - R$ 195,00</li>
-        <li>RD Congo 2026/27 — Casa - R$ 195,00</li>
-        <li>Croácia 2026/27 — Casa - R$ 195,00</li>
-        <li>Croácia 2026/27 — Fora - R$ 195,00</li>
-        <li>Curaçao 2026/27 — Casa - R$ 195,00</li>
-        <li>Escócia 2026/27 — Casa - R$ 195,00</li>
-        <li>Escócia 2026/27 — Fora - R$ 195,00</li>
-        <li>Holanda 2026/27 — Casa - R$ 195,00</li>
-        <li>Holanda 2026/27 — Fora - R$ 195,00</li>
-        <li>Inglaterra 2026/27 — Casa - R$ 195,00</li>
-        <li>Inglaterra 2026/27 — Fora - R$ 195,00</li>
-        <li>Irã 2026/27 — Casa - R$ 195,00</li>
-        <li>Itália 2026/27 — Casa - R$ 195,00</li>
-        <li>Japão 2026/27 — Casa - R$ 195,00</li>
-        <li>Japão 2026/27 — Fora - R$ 195,00</li>
-        <li>México 2026/27 — Casa - R$ 195,00</li>
-        <li>México 2026/27 — Fora - R$ 195,00</li>
-        <li>México 2026/27 — Terceira - R$ 195,00</li>
-        <li>Noruega 2026/27 — Casa - R$ 195,00</li>
-        <li>Noruega 2026/27 — Fora - R$ 195,00</li>
-        <li>Noruega 2026/27 — Terceira - R$ 195,00</li>
-        <li>Paraguai 2026/27 — Casa - R$ 195,00</li>
-        <li>Paraguai 2026/27 — Fora - R$ 195,00</li>
-        <li>Portugal 2026/27 — Casa - R$ 195,00</li>
-        <li>Portugal 2026/27 — Fora - R$ 195,00</li>
-        <li>Suíça 2026/27 — Casa - R$ 195,00</li>
-        <li>Suíça 2026/27 — Fora - R$ 195,00</li>
-        <li>Uruguai 2026/27 — Casa - R$ 195,00</li>
-        <li>Uruguai 2026/27 — Fora - R$ 195,00</li>
-        <li>Grécia 2026/27 — Casa - R$ 195,00</li>
-        <li>Itália 2026/27 — Fora - R$ 195,00</li>
+        <li><a href="p/selecao-alemanha-casa/">Alemanha 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/selecao-alemanha-fora/">Alemanha 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/selecao-argentina-casa/">Argentina 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/selecao-argentina-fora/">Argentina 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/selecao-belgica/">Bélgica 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/selecao-brasil-manga-longa/">Brasil 2026/27 — Manga Longa</a> - R$ 195,00</li>
+        <li><a href="p/selecao-cabo-verde/">Cabo Verde 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/selecao-espanha-casa/">Espanha 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/selecao-espanha-fora/">Espanha 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/selecao-franca-casa/">França 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/selecao-franca-fora/">França 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/selecao-argelia-casa/">Argélia 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/selecao-argelia-fora/">Argélia 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/selecao-australia-casa/">Austrália 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/selecao-australia-fora/">Austrália 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/selecao-austria-casa/">Áustria 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/selecao-belgica-fora/">Bélgica 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/selecao-bosnia-casa/">Bósnia 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/selecao-bosnia-fora/">Bósnia 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/selecao-brasil-fora/">Brasil 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/selecao-brasil-terceira/">Brasil 2026/27 — Terceira</a> - R$ 195,00</li>
+        <li><a href="p/selecao-canada-casa/">Canadá 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/selecao-colombia-casa/">Colômbia 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/selecao-colombia-fora/">Colômbia 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/selecao-rd-congo-casa/">RD Congo 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/selecao-croacia-casa/">Croácia 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/selecao-croacia-fora/">Croácia 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/selecao-curacao-casa/">Curaçao 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/selecao-escocia-casa/">Escócia 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/selecao-escocia-fora/">Escócia 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/selecao-holanda-casa/">Holanda 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/selecao-holanda-fora/">Holanda 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/selecao-inglaterra-casa/">Inglaterra 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/selecao-inglaterra-fora/">Inglaterra 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/selecao-ira-casa/">Irã 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/selecao-italia-casa/">Itália 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/selecao-japao-casa/">Japão 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/selecao-japao-fora/">Japão 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/selecao-mexico-casa/">México 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/selecao-mexico-fora/">México 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/selecao-mexico-terceira/">México 2026/27 — Terceira</a> - R$ 195,00</li>
+        <li><a href="p/selecao-noruega-casa/">Noruega 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/selecao-noruega-fora/">Noruega 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/selecao-noruega-terceira/">Noruega 2026/27 — Terceira</a> - R$ 195,00</li>
+        <li><a href="p/selecao-paraguai-casa/">Paraguai 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/selecao-paraguai-fora/">Paraguai 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/selecao-portugal-casa/">Portugal 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/selecao-portugal-fora/">Portugal 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/selecao-suica-casa/">Suíça 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/selecao-suica-fora/">Suíça 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/selecao-uruguai-casa/">Uruguai 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/selecao-uruguai-fora/">Uruguai 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/selecao-grecia-casa/">Grécia 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/selecao-italia-fora/">Itália 2026/27 — Fora</a> - R$ 195,00</li>
       </ul>
       <h2>Camisas de Clube</h2>
       <ul>
-        <li>Corinthians 2026/27 — Casa - R$ 195,00</li>
-        <li>Corinthians 2026/27 — Fora - R$ 195,00</li>
-        <li>Cruzeiro 2026/27 — Casa - R$ 195,00</li>
-        <li>Cruzeiro 2026/27 — Fora - R$ 195,00</li>
-        <li>Flamengo 2026/27 — Casa - R$ 195,00</li>
-        <li>Flamengo 2026/27 — Fora - R$ 195,00</li>
-        <li>Grêmio 2026/27 — Casa - R$ 195,00</li>
-        <li>Grêmio 2026/27 — Fora - R$ 195,00</li>
-        <li>Palmeiras 2026/27 — Casa - R$ 195,00</li>
-        <li>Palmeiras 2026/27 — Fora - R$ 195,00</li>
-        <li>Santos 2026/27 — Casa - R$ 195,00</li>
-        <li>Santos 2026/27 — Fora - R$ 195,00</li>
-        <li>São Paulo 2026/27 — Casa - R$ 195,00</li>
-        <li>São Paulo 2026/27 — Fora - R$ 195,00</li>
-        <li>Vasco 2026/27 — Casa - R$ 195,00</li>
-        <li>Vasco 2026/27 — Fora - R$ 195,00</li>
-        <li>Arsenal 2026/27 — Terceira - R$ 195,00</li>
-        <li>Aston Villa 2026/27 — Casa - R$ 195,00</li>
-        <li>Barcelona 2026/27 — Casa - R$ 195,00</li>
-        <li>Chelsea 2026/27 — Casa - R$ 195,00</li>
-        <li>Inter de Milão 2026/27 — Casa - R$ 195,00</li>
-        <li>Kawasaki Frontale 2026/27 — Casa - R$ 195,00</li>
-        <li>Manchester United 2026/27 — Terceira - R$ 195,00</li>
-        <li>Napoli 2026/27 — Casa - R$ 195,00</li>
-        <li>Napoli 2026/27 — Fora - R$ 195,00</li>
-        <li>PSG 2026/27 — Casa - R$ 195,00</li>
-        <li>Real Madrid 2026/27 — Casa - R$ 195,00</li>
-        <li>Real Madrid 2026/27 — Fora - R$ 195,00</li>
-        <li>Benfica 2026/27 — Casa - R$ 195,00</li>
-        <li>Botafogo 2026/27 — Casa - R$ 195,00</li>
-        <li>FC Porto 2026/27 — Casa - R$ 195,00</li>
-        <li>Lyon 2026/27 — Casa - R$ 195,00</li>
-        <li>Newcastle 2026/27 — Casa - R$ 195,00</li>
-        <li>Real Madrid 2026/27 — Terceira - R$ 195,00</li>
-        <li>Sport Recife 2024/25 — Casa - R$ 195,00</li>
-        <li>Sport Recife 2026/27 — Casa - R$ 195,00</li>
-        <li>Juventus 2026/27 — Fora - R$ 195,00</li>
-        <li>Peñarol 2026/27 — Casa - R$ 195,00</li>
-        <li>Barcelona 2026/27 — Terceira - R$ 195,00</li>
-        <li>Ajax 2026/27 — Casa - R$ 195,00</li>
-        <li>Atlético de Madrid 2026/27 — Casa - R$ 195,00</li>
-        <li>Bayern de Munique 2026/27 — Casa - R$ 195,00</li>
-        <li>Bayern de Munique 2026/27 — Fora - R$ 195,00</li>
-        <li>Boca Juniors 2026/27 — Casa - R$ 195,00</li>
-        <li>Chelsea 2026/27 — Terceira - R$ 195,00</li>
-        <li>Grêmio 2026/27 — Terceira - R$ 195,00</li>
-        <li>Inter Miami 2026/27 — Casa - R$ 195,00</li>
-        <li>Mônaco 2026/27 — Casa - R$ 195,00</li>
-        <li>Sevilla 2026/27 — Casa - R$ 195,00</li>
-        <li>Arsenal 2026/27 — Manga Longa - R$ 195,00</li>
-        <li>Atlante 2026/27 — Casa - R$ 195,00</li>
-        <li>Beşiktaş 2026/27 — Casa - R$ 195,00</li>
-        <li>Bournemouth 2026/27 — Casa - R$ 195,00</li>
-        <li>Red Bull Bragantino 2026/27 — Casa - R$ 195,00</li>
-        <li>Fluminense 2026/27 — Terceira - R$ 195,00</li>
-        <li>Fulham 2026/27 — Casa - R$ 195,00</li>
-        <li>Lazio 2026/27 — Casa - R$ 195,00</li>
-        <li>Nottingham Forest 2026/27 — Terceira - R$ 195,00</li>
-        <li>Parma 2026/27 — Casa - R$ 195,00</li>
-        <li>Real Betis 2026/27 — Fora - R$ 195,00</li>
-        <li>Real Sociedad 2026/27 — Terceira - R$ 195,00</li>
-        <li>River Plate 2026/27 — Casa - R$ 195,00</li>
-        <li>Roma 2026/27 — Casa - R$ 195,00</li>
-        <li>Wolves 2026/27 — Fora - R$ 195,00</li>
-        <li>Wrexham 2026/27 — Casa - R$ 195,00</li>
-        <li>Celtic 2026/27 — Casa - R$ 195,00</li>
-        <li>Hull City 2026/27 — Casa - R$ 195,00</li>
-        <li>Inter de Milão 2026/27 — Fora - R$ 195,00</li>
-        <li>Inter de Milão 2026/27 — Terceira - R$ 195,00</li>
-        <li>Liverpool 2026/27 — Casa - R$ 195,00</li>
-        <li>Liverpool 2026/27 — Fora - R$ 195,00</li>
-        <li>Manchester City 2026/27 — Fora - R$ 195,00</li>
-        <li>Milan 2026/27 — Casa - R$ 195,00</li>
-        <li>Monterrey 2026/27 — Casa - R$ 195,00</li>
-        <li>Panathinaikos 2026/27 — Casa - R$ 195,00</li>
-        <li>Paris FC 2026/27 — Casa - R$ 195,00</li>
-        <li>PSG 2026/27 — Fora - R$ 195,00</li>
-        <li>Remo 2026/27 — Fora - R$ 195,00</li>
-        <li>Roma 2026/27 — Fora - R$ 195,00</li>
-        <li>Schalke 04 2026/27 — Casa - R$ 195,00</li>
-        <li>Aston Villa 2026/27 — Fora - R$ 195,00</li>
-        <li>Palmeiras 2026/27 — Terceira - R$ 195,00</li>
+        <li><a href="p/clube-corinthians-casa/">Corinthians 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-corinthians-fora/">Corinthians 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/clube-cruzeiro-casa/">Cruzeiro 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-cruzeiro-fora/">Cruzeiro 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/clube-flamengo-casa/">Flamengo 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-flamengo-fora/">Flamengo 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/clube-gremio-casa/">Grêmio 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-gremio-fora/">Grêmio 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/clube-palmeiras-casa/">Palmeiras 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-palmeiras-fora/">Palmeiras 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/clube-santos-casa/">Santos 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-santos-fora/">Santos 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/clube-sao-paulo-casa/">São Paulo 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-sao-paulo-fora/">São Paulo 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/clube-vasco-casa/">Vasco 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-vasco-fora/">Vasco 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/clube-arsenal-terceira/">Arsenal 2026/27 — Terceira</a> - R$ 195,00</li>
+        <li><a href="p/clube-aston-villa-casa/">Aston Villa 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-barcelona-casa/">Barcelona 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-chelsea-casa/">Chelsea 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-inter-milao-casa/">Inter de Milão 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-kawasaki-frontale-casa/">Kawasaki Frontale 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-manchester-united-terceira/">Manchester United 2026/27 — Terceira</a> - R$ 195,00</li>
+        <li><a href="p/clube-napoli-casa/">Napoli 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-napoli-fora/">Napoli 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/clube-psg-casa/">PSG 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-real-madrid-casa/">Real Madrid 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-real-madrid-fora/">Real Madrid 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/clube-benfica-casa/">Benfica 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-botafogo-casa/">Botafogo 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-porto-casa/">FC Porto 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-lyon-casa/">Lyon 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-newcastle-casa/">Newcastle 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-real-madrid-terceira/">Real Madrid 2026/27 — Terceira</a> - R$ 195,00</li>
+        <li><a href="p/clube-sport-recife-24-25/">Sport Recife 2024/25 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-sport-recife-26-27/">Sport Recife 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-juventus-fora/">Juventus 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/clube-penarol-casa/">Peñarol 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-barcelona-terceira/">Barcelona 2026/27 — Terceira</a> - R$ 195,00</li>
+        <li><a href="p/clube-ajax-casa/">Ajax 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-atletico-madrid-casa/">Atlético de Madrid 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-bayern-casa/">Bayern de Munique 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-bayern-fora/">Bayern de Munique 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/clube-boca-juniors-casa/">Boca Juniors 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-chelsea-terceira/">Chelsea 2026/27 — Terceira</a> - R$ 195,00</li>
+        <li><a href="p/clube-gremio-terceira/">Grêmio 2026/27 — Terceira</a> - R$ 195,00</li>
+        <li><a href="p/clube-inter-miami-casa/">Inter Miami 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-monaco-casa/">Mônaco 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-sevilla-casa/">Sevilla 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-arsenal-manga-longa/">Arsenal 2026/27 — Manga Longa</a> - R$ 195,00</li>
+        <li><a href="p/clube-atlante-casa/">Atlante 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-besiktas-casa/">Beşiktaş 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-bournemouth-casa/">Bournemouth 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-bragantino-casa/">Red Bull Bragantino 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-fluminense-terceira/">Fluminense 2026/27 — Terceira</a> - R$ 195,00</li>
+        <li><a href="p/clube-fulham-casa/">Fulham 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-lazio-casa/">Lazio 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-nottingham-forest-terceira/">Nottingham Forest 2026/27 — Terceira</a> - R$ 195,00</li>
+        <li><a href="p/clube-parma-casa/">Parma 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-real-betis-fora/">Real Betis 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/clube-real-sociedad-terceira/">Real Sociedad 2026/27 — Terceira</a> - R$ 195,00</li>
+        <li><a href="p/clube-river-plate-casa/">River Plate 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-roma-casa/">Roma 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-wolves-fora/">Wolves 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/clube-wrexham-casa/">Wrexham 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-celtic-casa/">Celtic 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-hull-city-casa/">Hull City 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-inter-milao-fora/">Inter de Milão 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/clube-inter-milao-terceira/">Inter de Milão 2026/27 — Terceira</a> - R$ 195,00</li>
+        <li><a href="p/clube-liverpool-casa/">Liverpool 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-liverpool-fora/">Liverpool 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/clube-man-city-fora/">Manchester City 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/clube-milan-casa/">Milan 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-monterrey-casa/">Monterrey 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-panathinaikos-casa/">Panathinaikos 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-paris-fc-casa/">Paris FC 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-psg-fora/">PSG 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/clube-remo-fora/">Remo 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/clube-roma-fora/">Roma 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/clube-schalke-04-casa/">Schalke 04 2026/27 — Casa</a> - R$ 195,00</li>
+        <li><a href="p/clube-aston-villa-fora/">Aston Villa 2026/27 — Fora</a> - R$ 195,00</li>
+        <li><a href="p/clube-palmeiras-terceira/">Palmeiras 2026/27 — Terceira</a> - R$ 195,00</li>
       </ul>
       <h2>Edições Especiais</h2>
       <ul>
-        <li>País de Gales — Edição Especial (150 Anos)</li>
-        <li>Newcastle 2004/06 — Edição Especial</li>
-        <li>Milan 2025/26 — Edição Especial</li>
-        <li>Liverpool 2026/27 — Edição Especial</li>
-        <li>Espanha 2026/27 — Edição Especial</li>
-        <li>Barcelona 2026/27 — Edição Especial</li>
-        <li>Barcelona 2024/25 — Edição Especial (Travis Scott)</li>
-        <li>Alemanha 2026/27 — Edição Especial</li>
-        <li>Ajax 2025/26 — Edição Especial</li>
-        <li>Argentina 2024 — Edição Especial</li>
-        <li>Barcelona — Edição Especial (125 Anos)</li>
-        <li>Barcelona 2025/26 — Edição Especial</li>
-        <li>Espanha — Edição Especial (Grená)</li>
-        <li>Inter Miami 2024/25 — Edição Especial</li>
-        <li>Japão 2024 — Edição Especial (Ace)</li>
-        <li>Vasco 2025/26 — Edição Especial</li>
-        <li>Barcelona 2026/27 — Edição Especial (Mamba)</li>
-        <li>Barcelona 2025/26 — Edição Especial (Olivia Rodrigo)</li>
-        <li>Portugal 2026/27 — Edição Especial</li>
-        <li>Bahia 2025/26 — Edição Especial (Superman)</li>
-        <li>Flamengo 2025/26 — Edição Especial</li>
-        <li>Manchester City 2023/24 — Edição Especial</li>
-        <li>México 2025 — Edição Especial</li>
-        <li>Milan 1997/98 — Edição Especial</li>
-        <li>PSG 2026/27 — Edição Especial (Dior)</li>
-        <li>Sporting 2025/26 — Edição Especial (Natal)</li>
-        <li>Barcelona 2024/25 — Edição Especial (Travis Scott Preta)</li>
-        <li>Barcelona 2025/26 — Edição Especial (Travis Scott)</li>
-        <li>Argentina 2026/27 — Edição Especial (Despedida do Messi)</li>
+        <li><a href="p/especial-pais-de-gales-150/">País de Gales — Edição Especial (150 Anos)</a></li>
+        <li><a href="p/especial-newcastle-2004-06/">Newcastle 2004/06 — Edição Especial</a></li>
+        <li><a href="p/especial-milan-25-26/">Milan 2025/26 — Edição Especial</a></li>
+        <li><a href="p/especial-liverpool-26-27/">Liverpool 2026/27 — Edição Especial</a></li>
+        <li><a href="p/especial-espanha-26-27/">Espanha 2026/27 — Edição Especial</a></li>
+        <li><a href="p/especial-barcelona-26-27/">Barcelona 2026/27 — Edição Especial</a></li>
+        <li><a href="p/especial-barcelona-travis-scott/">Barcelona 2024/25 — Edição Especial (Travis Scott)</a></li>
+        <li><a href="p/especial-alemanha-26-27/">Alemanha 2026/27 — Edição Especial</a></li>
+        <li><a href="p/especial-ajax-25-26/">Ajax 2025/26 — Edição Especial</a></li>
+        <li><a href="p/especial-argentina-2024/">Argentina 2024 — Edição Especial</a></li>
+        <li><a href="p/especial-barcelona-125-anos/">Barcelona — Edição Especial (125 Anos)</a></li>
+        <li><a href="p/especial-barcelona-25-26/">Barcelona 2025/26 — Edição Especial</a></li>
+        <li><a href="p/especial-espanha-grena/">Espanha — Edição Especial (Grená)</a></li>
+        <li><a href="p/especial-inter-miami-24-25/">Inter Miami 2024/25 — Edição Especial</a></li>
+        <li><a href="p/especial-japao-2024-ace/">Japão 2024 — Edição Especial (Ace)</a></li>
+        <li><a href="p/especial-vasco-25-26/">Vasco 2025/26 — Edição Especial</a></li>
+        <li><a href="p/especial-barcelona-mamba/">Barcelona 2026/27 — Edição Especial (Mamba)</a></li>
+        <li><a href="p/especial-barcelona-olivia-rodrigo/">Barcelona 2025/26 — Edição Especial (Olivia Rodrigo)</a></li>
+        <li><a href="p/especial-portugal-26-27/">Portugal 2026/27 — Edição Especial</a></li>
+        <li><a href="p/especial-bahia-superman/">Bahia 2025/26 — Edição Especial (Superman)</a></li>
+        <li><a href="p/especial-flamengo-25-26/">Flamengo 2025/26 — Edição Especial</a></li>
+        <li><a href="p/especial-man-city-23-24/">Manchester City 2023/24 — Edição Especial</a></li>
+        <li><a href="p/especial-mexico-2025/">México 2025 — Edição Especial</a></li>
+        <li><a href="p/especial-milan-97-98/">Milan 1997/98 — Edição Especial</a></li>
+        <li><a href="p/especial-psg-dior/">PSG 2026/27 — Edição Especial (Dior)</a></li>
+        <li><a href="p/especial-sporting-natal/">Sporting 2025/26 — Edição Especial (Natal)</a></li>
+        <li><a href="p/especial-barcelona-travis-scott-preta/">Barcelona 2024/25 — Edição Especial (Travis Scott Preta)</a></li>
+        <li><a href="p/especial-barcelona-travis-scott-25-26/">Barcelona 2025/26 — Edição Especial (Travis Scott)</a></li>
+        <li><a href="p/especial-argentina-despedida-messi/">Argentina 2026/27 — Edição Especial (Despedida do Messi)</a></li>
       </ul>
       <h2>Retrô</h2>
       <ul>
-        <li>Barcelona 1998/99 — Centenário - R$ 230,00</li>
-        <li>Real Madrid 2017/18 — Casa - R$ 230,00</li>
-        <li>Real Madrid 2017/18 — Terceira - R$ 230,00</li>
-        <li>Milan 2006/07 — Fora - R$ 230,00</li>
-        <li>Roma 2000/01 — Fora - R$ 230,00</li>
-        <li>Grêmio — Anos 90 - R$ 230,00</li>
-        <li>Ajax 1995/96 - R$ 230,00</li>
-        <li>Alemanha 1990 - R$ 230,00</li>
-        <li>Alemanha 2014 — Casa - R$ 230,00</li>
-        <li>Alemanha 2014 — Fora - R$ 230,00</li>
-        <li>Argentina 2000/01 - R$ 230,00</li>
-        <li>Argentina 2006 - R$ 230,00</li>
-        <li>Arsenal 2001/02 - R$ 230,00</li>
-        <li>Arsenal 2004/05 - R$ 230,00</li>
-        <li>Aston Villa 1988 - R$ 230,00</li>
-        <li>Atlético Paranaense - R$ 230,00</li>
-        <li>Barcelona 2010/11 - R$ 230,00</li>
-        <li>Barcelona 2014/15 - R$ 230,00</li>
-        <li>Boca Juniors 2001 - R$ 230,00</li>
-        <li>Brasil 1958 - R$ 230,00</li>
-        <li>Brasil 1971 - R$ 230,00</li>
-        <li>Brasil 2002 - R$ 230,00</li>
-        <li>Brasil 2006 - R$ 230,00</li>
-        <li>Brasil 1994 - R$ 230,00</li>
-        <li>Brasil 1998 — Goleiro - R$ 230,00</li>
-        <li>Corinthians 1999/00 - R$ 230,00</li>
-        <li>Espanha 2010 — Casa - R$ 230,00</li>
-        <li>Espanha 2010 — Fora - R$ 230,00</li>
-        <li>Fenerbahçe 2008/09 - R$ 230,00</li>
-        <li>Fiorentina 1997/98 — Casa - R$ 230,00</li>
-        <li>Flamengo 1981 - R$ 230,00</li>
-        <li>Flamengo 2019 - R$ 230,00</li>
-        <li>Fluminense 2010 - R$ 230,00</li>
-        <li>França 1998 - R$ 230,00</li>
-        <li>França 2018 - R$ 230,00</li>
-        <li>Getafe 2009/10 - R$ 230,00</li>
-        <li>Grêmio 2000 - R$ 230,00</li>
-        <li>Grêmio 1997/98 - R$ 230,00</li>
-        <li>Holanda 1988 — Casa - R$ 230,00</li>
-        <li>Holanda 1988 — Fora - R$ 230,00</li>
-        <li>Holanda 1978/80 - R$ 230,00</li>
-        <li>Inter de Milão 1998 - R$ 230,00</li>
-        <li>Itália 2004 - R$ 230,00</li>
-        <li>Japão 2006 - R$ 230,00</li>
-        <li>Japão 2014 - R$ 230,00</li>
-        <li>Leganés 1998/00 - R$ 230,00</li>
-        <li>Manchester City 2011/12 - R$ 230,00</li>
-        <li>Manchester City 2013/14 - R$ 230,00</li>
-        <li>Manchester City 2022/23 - R$ 230,00</li>
-        <li>Manchester City 1981/82 - R$ 230,00</li>
-        <li>Milan 2006/07 — Casa - R$ 230,00</li>
-        <li>FC Porto 1995/96 - R$ 230,00</li>
-        <li>PSG 2000/01 - R$ 230,00</li>
-        <li>PSG 2017/18 - R$ 230,00</li>
-        <li>PSG 1994/95 - R$ 230,00</li>
-        <li>PSG 1995/96 - R$ 230,00</li>
-        <li>Real Madrid 2007/08 - R$ 230,00</li>
-        <li>Real Madrid 2011/12 - R$ 230,00</li>
-        <li>Real Madrid 2016/17 - R$ 230,00</li>
-        <li>Sport Recife 2016 - R$ 230,00</li>
-        <li>São Paulo 1993 - R$ 230,00</li>
-        <li>São Paulo 2007 - R$ 230,00</li>
-        <li>Valencia 1995/96 - R$ 230,00</li>
-        <li>Vasco 1988 - R$ 230,00</li>
-        <li>Vasco 1997 - R$ 230,00</li>
-        <li>Vasco 2000 - R$ 230,00</li>
-        <li>Atlético Mineiro 1995 - R$ 230,00</li>
-        <li>Bélgica 2002 - R$ 230,00</li>
-        <li>Espanha 2002 - R$ 230,00</li>
-        <li>Manchester United 2007/08 - R$ 230,00</li>
-        <li>Santos 2013 - R$ 230,00</li>
-        <li>Barcelona 2007/08 - R$ 230,00</li>
-        <li>Fulham 2002/03 - R$ 230,00</li>
-        <li>Arsenal 2010/11 - R$ 230,00</li>
-        <li>Boca Juniors 1993/94 - R$ 230,00</li>
-        <li>Chelsea 2005/06 - R$ 230,00</li>
-        <li>Chelsea 2011/12 - R$ 230,00</li>
-        <li>Corinthians 1994 - R$ 230,00</li>
-        <li>Borussia Dortmund 1996/97 - R$ 230,00</li>
-        <li>Flamengo 1997 - R$ 230,00</li>
-        <li>França 2006 - R$ 230,00</li>
-        <li>Inglaterra 1998/99 - R$ 230,00</li>
-        <li>Milan 2011/12 — Manga Longa - R$ 230,00</li>
-        <li>Napoli 1986/87 - R$ 230,00</li>
-        <li>Palmeiras 1992/93 - R$ 230,00</li>
-        <li>Parma 2005/06 - R$ 230,00</li>
-        <li>FC Porto 2003/04 - R$ 230,00</li>
-        <li>Barcelona 2001/02 — Fora - R$ 230,00</li>
-        <li>Chelsea 1998/99 — Fora - R$ 230,00</li>
-        <li>Lazio 2000/01 - R$ 230,00</li>
-        <li>Liverpool 2002/03 - R$ 230,00</li>
-        <li>Manchester City 1999/00 - R$ 230,00</li>
-        <li>Milan 2011/12 — Manga Curta - R$ 230,00</li>
-        <li>Sampdoria 2016/17 - R$ 230,00</li>
-        <li>Corinthians 1988 - R$ 230,00</li>
-        <li>Croácia 1998 — Casa - R$ 230,00</li>
-        <li>Croácia 1998 — Fora - R$ 230,00</li>
-        <li>Cruzeiro 1993/94 - R$ 230,00</li>
-        <li>Fiorentina 1997/98 — Fora - R$ 230,00</li>
-        <li>Grécia 2004 - R$ 230,00</li>
-        <li>Inglaterra 2006 - R$ 230,00</li>
-        <li>Nigéria 1994 — Casa - R$ 230,00</li>
-        <li>Nigéria 1994 — Fora - R$ 230,00</li>
-        <li>Nigéria 1998 - R$ 230,00</li>
-        <li>Noruega 1998/99 - R$ 230,00</li>
-        <li>Real Betis 1995/96 - R$ 230,00</li>
-        <li>Uruguai 1990 - R$ 230,00</li>
-        <li>Itália 1994 — Fora - R$ 230,00</li>
-        <li>Palmeiras 1994/95 — Fora - R$ 230,00</li>
-        <li>Palmeiras 1999/00 — Casa - R$ 230,00</li>
+        <li><a href="p/retro-barcelona-centenario/">Barcelona 1998/99 — Centenário</a> - R$ 230,00</li>
+        <li><a href="p/retro-real-madrid-2017-18-casa/">Real Madrid 2017/18 — Casa</a> - R$ 230,00</li>
+        <li><a href="p/retro-real-madrid-2017-18-terceira/">Real Madrid 2017/18 — Terceira</a> - R$ 230,00</li>
+        <li><a href="p/retro-milan-2006-07/">Milan 2006/07 — Fora</a> - R$ 230,00</li>
+        <li><a href="p/retro-roma-2000-01/">Roma 2000/01 — Fora</a> - R$ 230,00</li>
+        <li><a href="p/retro-gremio-anos-90/">Grêmio — Anos 90</a> - R$ 230,00</li>
+        <li><a href="p/retro-ajax-95-96/">Ajax 1995/96</a> - R$ 230,00</li>
+        <li><a href="p/retro-alemanha-1990/">Alemanha 1990</a> - R$ 230,00</li>
+        <li><a href="p/retro-alemanha-2014-casa/">Alemanha 2014 — Casa</a> - R$ 230,00</li>
+        <li><a href="p/retro-alemanha-2014-fora/">Alemanha 2014 — Fora</a> - R$ 230,00</li>
+        <li><a href="p/retro-argentina-00-01/">Argentina 2000/01</a> - R$ 230,00</li>
+        <li><a href="p/retro-argentina-2006/">Argentina 2006</a> - R$ 230,00</li>
+        <li><a href="p/retro-arsenal-01-02/">Arsenal 2001/02</a> - R$ 230,00</li>
+        <li><a href="p/retro-arsenal-04-05/">Arsenal 2004/05</a> - R$ 230,00</li>
+        <li><a href="p/retro-aston-villa-1988/">Aston Villa 1988</a> - R$ 230,00</li>
+        <li><a href="p/retro-atletico-paranaense/">Atlético Paranaense</a> - R$ 230,00</li>
+        <li><a href="p/retro-barcelona-10-11/">Barcelona 2010/11</a> - R$ 230,00</li>
+        <li><a href="p/retro-barcelona-14-15/">Barcelona 2014/15</a> - R$ 230,00</li>
+        <li><a href="p/retro-boca-juniors-2001/">Boca Juniors 2001</a> - R$ 230,00</li>
+        <li><a href="p/retro-brasil-1958/">Brasil 1958</a> - R$ 230,00</li>
+        <li><a href="p/retro-brasil-1971/">Brasil 1971</a> - R$ 230,00</li>
+        <li><a href="p/retro-brasil-2002r/">Brasil 2002</a> - R$ 230,00</li>
+        <li><a href="p/retro-brasil-2006/">Brasil 2006</a> - R$ 230,00</li>
+        <li><a href="p/retro-brasil-1994/">Brasil 1994</a> - R$ 230,00</li>
+        <li><a href="p/retro-brasil-goleiro-1998/">Brasil 1998 — Goleiro</a> - R$ 230,00</li>
+        <li><a href="p/retro-corinthians-99-00/">Corinthians 1999/00</a> - R$ 230,00</li>
+        <li><a href="p/retro-espanha-2010-casa/">Espanha 2010 — Casa</a> - R$ 230,00</li>
+        <li><a href="p/retro-espanha-2010-fora/">Espanha 2010 — Fora</a> - R$ 230,00</li>
+        <li><a href="p/retro-fenerbahce-08-09/">Fenerbahçe 2008/09</a> - R$ 230,00</li>
+        <li><a href="p/retro-fiorentina-97-98/">Fiorentina 1997/98 — Casa</a> - R$ 230,00</li>
+        <li><a href="p/retro-flamengo-1981/">Flamengo 1981</a> - R$ 230,00</li>
+        <li><a href="p/retro-flamengo-2019/">Flamengo 2019</a> - R$ 230,00</li>
+        <li><a href="p/retro-fluminense-2010/">Fluminense 2010</a> - R$ 230,00</li>
+        <li><a href="p/retro-franca-1998/">França 1998</a> - R$ 230,00</li>
+        <li><a href="p/retro-franca-2018/">França 2018</a> - R$ 230,00</li>
+        <li><a href="p/retro-getafe-09-10/">Getafe 2009/10</a> - R$ 230,00</li>
+        <li><a href="p/retro-gremio-2000/">Grêmio 2000</a> - R$ 230,00</li>
+        <li><a href="p/retro-gremio-97-98/">Grêmio 1997/98</a> - R$ 230,00</li>
+        <li><a href="p/retro-holanda-1988/">Holanda 1988 — Casa</a> - R$ 230,00</li>
+        <li><a href="p/retro-holanda-1988-fora/">Holanda 1988 — Fora</a> - R$ 230,00</li>
+        <li><a href="p/retro-holanda-78-80/">Holanda 1978/80</a> - R$ 230,00</li>
+        <li><a href="p/retro-inter-milao-1998r/">Inter de Milão 1998</a> - R$ 230,00</li>
+        <li><a href="p/retro-italia-2004/">Itália 2004</a> - R$ 230,00</li>
+        <li><a href="p/retro-japao-2006r/">Japão 2006</a> - R$ 230,00</li>
+        <li><a href="p/retro-japao-2014/">Japão 2014</a> - R$ 230,00</li>
+        <li><a href="p/retro-leganes-98-00/">Leganés 1998/00</a> - R$ 230,00</li>
+        <li><a href="p/retro-man-city-11-12/">Manchester City 2011/12</a> - R$ 230,00</li>
+        <li><a href="p/retro-man-city-13-14/">Manchester City 2013/14</a> - R$ 230,00</li>
+        <li><a href="p/retro-man-city-22-23/">Manchester City 2022/23</a> - R$ 230,00</li>
+        <li><a href="p/retro-man-city-81-82/">Manchester City 1981/82</a> - R$ 230,00</li>
+        <li><a href="p/retro-milan-06-07r/">Milan 2006/07 — Casa</a> - R$ 230,00</li>
+        <li><a href="p/retro-porto-95-96/">FC Porto 1995/96</a> - R$ 230,00</li>
+        <li><a href="p/retro-psg-00-01/">PSG 2000/01</a> - R$ 230,00</li>
+        <li><a href="p/retro-psg-17-18/">PSG 2017/18</a> - R$ 230,00</li>
+        <li><a href="p/retro-psg-94-95/">PSG 1994/95</a> - R$ 230,00</li>
+        <li><a href="p/retro-psg-95-96/">PSG 1995/96</a> - R$ 230,00</li>
+        <li><a href="p/retro-real-madrid-07-08/">Real Madrid 2007/08</a> - R$ 230,00</li>
+        <li><a href="p/retro-real-madrid-11-12/">Real Madrid 2011/12</a> - R$ 230,00</li>
+        <li><a href="p/retro-real-madrid-16-17/">Real Madrid 2016/17</a> - R$ 230,00</li>
+        <li><a href="p/retro-sport-recife-2016/">Sport Recife 2016</a> - R$ 230,00</li>
+        <li><a href="p/retro-sao-paulo-1993/">São Paulo 1993</a> - R$ 230,00</li>
+        <li><a href="p/retro-sao-paulo-2007/">São Paulo 2007</a> - R$ 230,00</li>
+        <li><a href="p/retro-valencia-95-96/">Valencia 1995/96</a> - R$ 230,00</li>
+        <li><a href="p/retro-vasco-1988/">Vasco 1988</a> - R$ 230,00</li>
+        <li><a href="p/retro-vasco-1997/">Vasco 1997</a> - R$ 230,00</li>
+        <li><a href="p/retro-vasco-2000/">Vasco 2000</a> - R$ 230,00</li>
+        <li><a href="p/retro-atletico-mineiro-1995/">Atlético Mineiro 1995</a> - R$ 230,00</li>
+        <li><a href="p/retro-belgica-2002/">Bélgica 2002</a> - R$ 230,00</li>
+        <li><a href="p/retro-espanha-2002/">Espanha 2002</a> - R$ 230,00</li>
+        <li><a href="p/retro-manchester-united-07-08/">Manchester United 2007/08</a> - R$ 230,00</li>
+        <li><a href="p/retro-santos-2013/">Santos 2013</a> - R$ 230,00</li>
+        <li><a href="p/retro-barcelona-07-08/">Barcelona 2007/08</a> - R$ 230,00</li>
+        <li><a href="p/retro-fulham-02-03/">Fulham 2002/03</a> - R$ 230,00</li>
+        <li><a href="p/retro-arsenal-10-11/">Arsenal 2010/11</a> - R$ 230,00</li>
+        <li><a href="p/retro-boca-juniors-93-94/">Boca Juniors 1993/94</a> - R$ 230,00</li>
+        <li><a href="p/retro-chelsea-05-06/">Chelsea 2005/06</a> - R$ 230,00</li>
+        <li><a href="p/retro-chelsea-11-12/">Chelsea 2011/12</a> - R$ 230,00</li>
+        <li><a href="p/retro-corinthians-1994/">Corinthians 1994</a> - R$ 230,00</li>
+        <li><a href="p/retro-dortmund-96-97/">Borussia Dortmund 1996/97</a> - R$ 230,00</li>
+        <li><a href="p/retro-flamengo-1997/">Flamengo 1997</a> - R$ 230,00</li>
+        <li><a href="p/retro-franca-2006/">França 2006</a> - R$ 230,00</li>
+        <li><a href="p/retro-inglaterra-98-99/">Inglaterra 1998/99</a> - R$ 230,00</li>
+        <li><a href="p/retro-milan-11-12/">Milan 2011/12 — Manga Longa</a> - R$ 230,00</li>
+        <li><a href="p/retro-napoli-86-87/">Napoli 1986/87</a> - R$ 230,00</li>
+        <li><a href="p/retro-palmeiras-92-93/">Palmeiras 1992/93</a> - R$ 230,00</li>
+        <li><a href="p/retro-parma-05-06/">Parma 2005/06</a> - R$ 230,00</li>
+        <li><a href="p/retro-porto-03-04/">FC Porto 2003/04</a> - R$ 230,00</li>
+        <li><a href="p/retro-barcelona-01-02/">Barcelona 2001/02 — Fora</a> - R$ 230,00</li>
+        <li><a href="p/retro-chelsea-98-99/">Chelsea 1998/99 — Fora</a> - R$ 230,00</li>
+        <li><a href="p/retro-lazio-2000-01/">Lazio 2000/01</a> - R$ 230,00</li>
+        <li><a href="p/retro-liverpool-02-03/">Liverpool 2002/03</a> - R$ 230,00</li>
+        <li><a href="p/retro-man-city-99-00/">Manchester City 1999/00</a> - R$ 230,00</li>
+        <li><a href="p/retro-milan-11-12-manga-curta/">Milan 2011/12 — Manga Curta</a> - R$ 230,00</li>
+        <li><a href="p/retro-sampdoria-16-17/">Sampdoria 2016/17</a> - R$ 230,00</li>
+        <li><a href="p/retro-corinthians-1988/">Corinthians 1988</a> - R$ 230,00</li>
+        <li><a href="p/retro-croacia-1998-casa/">Croácia 1998 — Casa</a> - R$ 230,00</li>
+        <li><a href="p/retro-croacia-1998-fora/">Croácia 1998 — Fora</a> - R$ 230,00</li>
+        <li><a href="p/retro-cruzeiro-93-94/">Cruzeiro 1993/94</a> - R$ 230,00</li>
+        <li><a href="p/retro-fiorentina-97-98-fora/">Fiorentina 1997/98 — Fora</a> - R$ 230,00</li>
+        <li><a href="p/retro-grecia-2004/">Grécia 2004</a> - R$ 230,00</li>
+        <li><a href="p/retro-inglaterra-2006/">Inglaterra 2006</a> - R$ 230,00</li>
+        <li><a href="p/retro-nigeria-1994-casa/">Nigéria 1994 — Casa</a> - R$ 230,00</li>
+        <li><a href="p/retro-nigeria-1994-fora/">Nigéria 1994 — Fora</a> - R$ 230,00</li>
+        <li><a href="p/retro-nigeria-1998/">Nigéria 1998</a> - R$ 230,00</li>
+        <li><a href="p/retro-noruega-98-99/">Noruega 1998/99</a> - R$ 230,00</li>
+        <li><a href="p/retro-real-betis-95-96/">Real Betis 1995/96</a> - R$ 230,00</li>
+        <li><a href="p/retro-uruguai-1990/">Uruguai 1990</a> - R$ 230,00</li>
+        <li><a href="p/retro-italia-1994-fora/">Itália 1994 — Fora</a> - R$ 230,00</li>
+        <li><a href="p/retro-palmeiras-94-95-fora/">Palmeiras 1994/95 — Fora</a> - R$ 230,00</li>
+        <li><a href="p/retro-palmeiras-99-00-casa/">Palmeiras 1999/00 — Casa</a> - R$ 230,00</li>
       </ul>
       <h2>Corta-Ventos</h2>
       <ul>
-        <li>Corta-Vento Japão 2026/27 — Dupla Face - R$ 310,00</li>
-        <li>Corta-Vento Argentina 2026/27 — Azul-Marinho - R$ 310,00</li>
-        <li>Corta-Vento Argentina 2026/27 — Branco - R$ 310,00</li>
-        <li>Corta-Vento Espanha 2026/27 - R$ 310,00</li>
+        <li><a href="p/cortavento-japao/">Corta-Vento Japão 2026/27 — Dupla Face</a> - R$ 310,00</li>
+        <li><a href="p/cortavento-argentina-marinho/">Corta-Vento Argentina 2026/27 — Azul-Marinho</a> - R$ 310,00</li>
+        <li><a href="p/cortavento-argentina-branco/">Corta-Vento Argentina 2026/27 — Branco</a> - R$ 310,00</li>
+        <li><a href="p/cortavento-espanha/">Corta-Vento Espanha 2026/27</a> - R$ 310,00</li>
       </ul>
       <h2>Kids</h2>
       <ul>
-        <li>Ajax 2026/27 — Casa (Kids) - R$ 140,00</li>
-        <li>Argentina 2026/27 — Despedida do Messi (Kids) - R$ 140,00</li>
-        <li>Aston Villa 2026/27 — Casa (Kids) - R$ 140,00</li>
-        <li>Atlético Mineiro 2026/27 — Casa (Kids) - R$ 140,00</li>
-        <li>Barcelona 2014/15 — Casa (Kids) - R$ 140,00</li>
-        <li>Barcelona 2026/27 — Casa (Kids) - R$ 140,00</li>
-        <li>Barcelona 2026/27 — Mamba (Kids) - R$ 140,00</li>
-        <li>Bayern de Munique 2026/27 — Casa (Kids) - R$ 140,00</li>
-        <li>Bayern de Munique 2026/27 — Fora (Kids) - R$ 140,00</li>
-        <li>Brasil 2026/27 — Casa (Kids) - R$ 140,00</li>
-        <li>Cabo Verde 2026/27 — Casa (Kids) - R$ 140,00</li>
-        <li>Chelsea 2026/27 — Casa (Kids) - R$ 140,00</li>
-        <li>Corinthians 2026/27 — Casa (Kids) - R$ 140,00</li>
-        <li>Cruzeiro 2026/27 — Casa (Kids) - R$ 140,00</li>
-        <li>Espanha 2026/27 — Casa (Kids) - R$ 140,00</li>
-        <li>Espanha 2026/27 — Fora (Kids) - R$ 140,00</li>
-        <li>Flamengo 2026/27 — Casa (Kids) - R$ 140,00</li>
-        <li>Flamengo 2026/27 — Terceira (Kids) - R$ 140,00</li>
-        <li>Fluminense 2026/27 — Casa (Kids) - R$ 140,00</li>
-        <li>França 2026/27 — Casa (Kids) - R$ 140,00</li>
-        <li>Manchester United 2007/08 — Casa (Kids) - R$ 140,00</li>
-        <li>Milan 2006/07 — Casa (Kids) - R$ 140,00</li>
-        <li>Milan 2026/27 — Casa (Kids) - R$ 140,00</li>
-        <li>Milan 2026/27 — Terceira (Kids) - R$ 140,00</li>
-        <li>Napoli 2026/27 — Casa (Kids) - R$ 140,00</li>
-        <li>Newcastle 2026/27 — Casa (Kids) - R$ 140,00</li>
-        <li>Palmeiras 2026/27 — Casa (Kids) - R$ 140,00</li>
-        <li>Panamá 2026/27 — Fora (Kids) - R$ 140,00</li>
-        <li>Paraguai 2026/27 — Casa (Kids) - R$ 140,00</li>
-        <li>PSG 2026/27 — Casa (Kids) - R$ 140,00</li>
-        <li>Real Madrid 2017/18 — Casa (Kids) - R$ 140,00</li>
-        <li>Real Madrid 2017/18 — Terceira (Kids) - R$ 140,00</li>
-        <li>Real Madrid 2026/27 — Fora (Kids) - R$ 140,00</li>
-        <li>Santos 2026/27 — Fora (Kids) - R$ 140,00</li>
-        <li>São Paulo 2026/27 — Casa (Kids) - R$ 140,00</li>
-        <li>Tottenham 2026/27 — Casa (Kids) - R$ 140,00</li>
-        <li>Uruguai 2026/27 — Casa (Kids) - R$ 140,00</li>
-        <li>Palmeiras 2024/25 — Casa (Kids) - R$ 140,00</li>
-        <li>Palmeiras 2026/27 — Fora (Kids) - R$ 140,00</li>
-        <li>Palmeiras 2026/27 — Terceira (Kids) - R$ 140,00</li>
-        <li>Real Madrid 2026/27 — Casa (Kids) - R$ 140,00</li>
+        <li><a href="p/kids-ajax-casa/">Ajax 2026/27 — Casa (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-argentina-despedida-messi/">Argentina 2026/27 — Despedida do Messi (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-aston-villa-casa/">Aston Villa 2026/27 — Casa (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-atletico-mineiro-casa/">Atlético Mineiro 2026/27 — Casa (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-barcelona-14-15/">Barcelona 2014/15 — Casa (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-barcelona-casa/">Barcelona 2026/27 — Casa (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-barcelona-mamba/">Barcelona 2026/27 — Mamba (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-bayern-casa/">Bayern de Munique 2026/27 — Casa (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-bayern-fora/">Bayern de Munique 2026/27 — Fora (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-brasil-casa/">Brasil 2026/27 — Casa (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-cabo-verde-casa/">Cabo Verde 2026/27 — Casa (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-chelsea-casa/">Chelsea 2026/27 — Casa (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-corinthians-casa/">Corinthians 2026/27 — Casa (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-cruzeiro-casa/">Cruzeiro 2026/27 — Casa (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-espanha-casa/">Espanha 2026/27 — Casa (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-espanha-fora/">Espanha 2026/27 — Fora (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-flamengo-casa/">Flamengo 2026/27 — Casa (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-flamengo-terceira/">Flamengo 2026/27 — Terceira (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-fluminense-casa/">Fluminense 2026/27 — Casa (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-franca-casa/">França 2026/27 — Casa (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-man-united-07-08/">Manchester United 2007/08 — Casa (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-milan-06-07/">Milan 2006/07 — Casa (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-milan-casa/">Milan 2026/27 — Casa (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-milan-terceira/">Milan 2026/27 — Terceira (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-napoli-casa/">Napoli 2026/27 — Casa (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-newcastle-casa/">Newcastle 2026/27 — Casa (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-palmeiras-casa/">Palmeiras 2026/27 — Casa (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-panama-fora/">Panamá 2026/27 — Fora (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-paraguai-casa/">Paraguai 2026/27 — Casa (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-psg-casa/">PSG 2026/27 — Casa (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-real-madrid-17-18-casa/">Real Madrid 2017/18 — Casa (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-real-madrid-17-18-terceira/">Real Madrid 2017/18 — Terceira (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-real-madrid-fora/">Real Madrid 2026/27 — Fora (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-santos-fora/">Santos 2026/27 — Fora (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-sao-paulo-casa/">São Paulo 2026/27 — Casa (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-tottenham-casa/">Tottenham 2026/27 — Casa (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-uruguai-casa/">Uruguai 2026/27 — Casa (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-palmeiras-24-25-casa/">Palmeiras 2024/25 — Casa (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-palmeiras-fora/">Palmeiras 2026/27 — Fora (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-palmeiras-terceira/">Palmeiras 2026/27 — Terceira (Kids)</a> - R$ 140,00</li>
+        <li><a href="p/kids-real-madrid-casa/">Real Madrid 2026/27 — Casa (Kids)</a> - R$ 140,00</li>
       </ul>
     </noscript>
     <!-- seo:end -->
@@ -4466,6 +4575,9 @@ window.SETOR_XI_PRODUCTS = [
       '<div class="modal__backdrop" data-close></div>' +
       '<div class="modal__dialog">' +
       '<button type="button" class="modal__close" data-close aria-label="Fechar">&times;</button>' +
+      '<button type="button" class="modal__share" aria-label="Compartilhar esta camisa">' +
+      '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"/></svg></button>' +
+      '<span class="modal__share-tip" role="status" aria-live="polite"></span>' +
       '<div class="modal__media">' +
       '<img class="modal__media-img" alt="" decoding="async" />' +
       '<div class="modal__thumbs" hidden></div>' +
@@ -4519,6 +4631,8 @@ window.SETOR_XI_PRODUCTS = [
       status: root.querySelector(".modal__add-status"),
       cta: root.querySelector(".modal__cta"),
       close: root.querySelector(".modal__close"),
+      share: root.querySelector(".modal__share"),
+      shareTip: root.querySelector(".modal__share-tip"),
     };
   }
 
@@ -4622,15 +4736,75 @@ window.SETOR_XI_PRODUCTS = [
     setAddStatus("", false);
     modal.cta.href = whatsappLink(productMessage(product, null));
 
+    modal.shareTip.textContent = "";
     lastFocused = document.activeElement;
     modal.root.hidden = false;
     document.body.classList.add("modal-open");
     modal.close.focus();
+    try {
+      history.replaceState(null, "", PRODUCT_HASH + product.id);
+    } catch (err) {
+      /* sem history API: o link só não fica na barra de endereço */
+    }
+  }
+
+  /* Link próprio da camisa: página estática em /p/<id>/ (com foto e preço
+     na prévia do WhatsApp/Instagram) que abre direto na telinha dela. */
+  var PRODUCT_HASH = "#produto=";
+
+  function productPageUrl(product) {
+    return SITE_URL + "p/" + product.id + "/";
+  }
+
+  function shareProduct() {
+    if (!currentProduct) return;
+    var product = currentProduct;
+    var url = productPageUrl(product);
+    var tip = modal.shareTip;
+    if (navigator.share) {
+      navigator
+        .share({ title: product.name + " \u2014 Setor XI", url: url })
+        .catch(function () {
+          /* a pessoa fechou a janela de compartilhar */
+        });
+      return;
+    }
+    var done = function (ok) {
+      tip.textContent = ok ? "Link copiado!" : "Não deu para copiar o link.";
+      window.setTimeout(function () {
+        tip.textContent = "";
+      }, 2500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(
+        function () {
+          done(true);
+        },
+        function () {
+          done(false);
+        }
+      );
+    } else {
+      done(false);
+    }
+  }
+
+  function openFromHash() {
+    if (location.hash.indexOf(PRODUCT_HASH) !== 0) return;
+    var product = productById[decodeURIComponent(location.hash.slice(PRODUCT_HASH.length))];
+    if (product && modal.root.hidden) openProduct(product);
   }
 
   function closeProduct(keepFocus) {
     modal.root.hidden = true;
     document.body.classList.remove("modal-open");
+    if (location.hash.indexOf(PRODUCT_HASH) === 0) {
+      try {
+        history.replaceState(null, "", location.pathname + location.search);
+      } catch (err) {
+        /* nada a fazer */
+      }
+    }
     if (!keepFocus && lastFocused && lastFocused.focus) lastFocused.focus();
   }
 
@@ -6455,6 +6629,9 @@ window.SETOR_XI_PRODUCTS = [
   initSurvey();
   initPromoBar();
   initCookies();
+  modal.share.addEventListener("click", shareProduct);
+  window.addEventListener("hashchange", openFromHash);
+  openFromHash();
 })();
 
   </script>

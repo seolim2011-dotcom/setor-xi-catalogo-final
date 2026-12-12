@@ -17,20 +17,51 @@ if ($items.Count -ne $total) { throw "products.js: li $($items.Count) de $total 
 
 function Esc($s) { return [System.Security.SecurityElement]::Escape($s) }
 
-# ---- sitemap.xml (1 pagina + fotos pro Google Imagens)
+# ---- paginas de produto: p/<id>/index.html (preview de link + SEO)
+$tpl = [System.IO.File]::ReadAllText("$PSScriptRoot\product-template.html", [System.Text.Encoding]::UTF8)
+$indexHtml = [System.IO.File]::ReadAllText("$proj\index.html", [System.Text.Encoding]::UTF8)
+$verMatch = [regex]::Match($indexHtml, 'styles\.css\?v=(\d+)')
+$ver = if ($verMatch.Success) { $verMatch.Groups[1].Value } else { Get-Date -Format "yyyyMMddHHmm" }
+$ci0 = [System.Globalization.CultureInfo]::GetCultureInfo("pt-BR")
+$pdir = Join-Path $proj "p"
+if (Test-Path $pdir) { Remove-Item $pdir -Recurse -Force }
+New-Item -ItemType Directory $pdir | Out-Null
+function HEnc($s) { return [System.Net.WebUtility]::HtmlEncode($s) }
+foreach ($i in $items) {
+  $isKids = ($i.Cat -eq "Kids")
+  $sizes = if ($isKids) { "Tamanhos infantis, por idade." } else { "Tamanhos PP ao 4GG." }
+  $hasPrice = ($i.Price -match '^\d+$')
+  $priceText = if ($hasPrice) { "R$ " + ([int]$i.Price).ToString("N2", $ci0) } else { "Pre" + [char]0x00E7 + "o a combinar" }
+  $url = "$site" + "p/" + $i.Id + "/"
+  $imgAbs = $site + $i.Image
+  $desc = "$($i.Name) na Setor XI. $priceText. $sizes Pedido pelo WhatsApp, pagamento por Pix."
+  $ld = [ordered]@{ "@context" = "https://schema.org"; "@type" = "Product"; name = $i.Name; image = @($imgAbs); category = $i.Cat; url = $url }
+  if ($hasPrice) { $ld["offers"] = [ordered]@{ "@type" = "Offer"; priceCurrency = "BRL"; price = ([int]$i.Price).ToString("0.00", [System.Globalization.CultureInfo]::InvariantCulture); url = $url } }
+  $json = ($ld | ConvertTo-Json -Depth 5 -Compress) -replace '</', '<\/'
+  $page = $tpl
+  $map = [ordered]@{
+    "{{NAME_ENC}}" = [uri]::EscapeDataString($i.Name)
+    "{{NAME}}" = (HEnc $i.Name); "{{DESC}}" = (HEnc $desc); "{{OGDESC}}" = (HEnc "$priceText - $sizes Pedido pelo WhatsApp."); "{{URL}}" = $url
+    "{{IMAGE_ABS}}" = $imgAbs; "{{IMAGE}}" = $i.Image; "{{JSONLD}}" = $json; "{{ID}}" = $i.Id
+    "{{CATEGORY}}" = (HEnc $i.Cat); "{{PRICE_TEXT}}" = $priceText; "{{SIZES}}" = $sizes; "{{VER}}" = $ver
+  }
+  foreach ($k in $map.Keys) { $page = $page.Replace($k, $map[$k]) }
+  $d = Join-Path $pdir $i.Id
+  New-Item -ItemType Directory $d | Out-Null
+  [System.IO.File]::WriteAllText((Join-Path $d "index.html"), $page, $utf8)
+}
+
+# ---- sitemap.xml (home + 1 pagina por camisa, com a foto)
 $sb = New-Object System.Text.StringBuilder
 [void]$sb.AppendLine('<?xml version="1.0" encoding="UTF-8"?>')
 [void]$sb.AppendLine('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">')
-[void]$sb.AppendLine("  <url>")
-[void]$sb.AppendLine("    <loc>$site</loc>")
-[void]$sb.AppendLine("    <lastmod>$(Get-Date -Format 'yyyy-MM-dd')</lastmod>")
+$today = Get-Date -Format 'yyyy-MM-dd'
+[void]$sb.AppendLine("  <url><loc>$site</loc><lastmod>$today</lastmod></url>")
 foreach ($i in $items) {
-  [void]$sb.AppendLine("    <image:image><image:loc>$(Esc ($site + $i.Image))</image:loc><image:title>$(Esc $i.Name)</image:title></image:image>")
+  [void]$sb.AppendLine("  <url><loc>$(Esc ($site + 'p/' + $i.Id + '/'))</loc><lastmod>$today</lastmod><image:image><image:loc>$(Esc ($site + $i.Image))</image:loc><image:title>$(Esc $i.Name)</image:title></image:image></url>")
 }
-[void]$sb.AppendLine("  </url>")
 [void]$sb.AppendLine("</urlset>")
 [System.IO.File]::WriteAllText("$proj\sitemap.xml", $sb.ToString(), $utf8)
-
 # ---- robots.txt
 $robots = "User-agent: *`nAllow: /`n`nSitemap: ${site}sitemap.xml`n"
 [System.IO.File]::WriteAllText("$proj\robots.txt", $robots, $utf8)
@@ -46,7 +77,7 @@ foreach ($g in ($items | Group-Object Cat)) {
   [void]$ns.AppendLine("      <h2>$(Esc $g.Name)</h2>")
   [void]$ns.AppendLine("      <ul>")
   foreach ($i in $g.Group) {
-    $label = Esc $i.Name
+    $label = "<a href=""p/" + $i.Id + "/"">" + (Esc $i.Name) + "</a>"
     if ($i.Price -match '^\d+$') { $label += " - R$ " + ([int]$i.Price).ToString("N2", $ci) }
     [void]$ns.AppendLine("        <li>$label</li>")
   }

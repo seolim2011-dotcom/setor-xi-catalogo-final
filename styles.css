@@ -2173,3 +2173,112 @@ html.hero-locked .cart-fab {
     position: static;
   }
 }
+
+/* ---------- Compartilhar a camisa (link próprio) ---------- */
+
+.modal__share {
+  position: absolute;
+  top: 10px;
+  right: 58px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.5);
+  color: var(--white);
+  cursor: pointer;
+}
+
+.modal__share:hover {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.modal__share-tip {
+  position: absolute;
+  top: 56px;
+  right: 12px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: var(--step-1);
+  font-weight: 700;
+}
+
+.modal__share-tip:empty {
+  display: none;
+}
+
+/* ---------- Página própria da camisa (p/<id>/) ---------- */
+
+.pp {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+  padding-top: 36px;
+  padding-bottom: 72px;
+}
+
+.pp__media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.pp__info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pp__name {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.pp__price {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.pp__text {
+  margin: 0;
+  color: var(--muted);
+}
+
+.pp__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.pp__back {
+  margin: 8px 0 0;
+}
+
+.pp__back a {
+  color: var(--muted);
+  text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+  .pp {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-top: 20px;
+  }
+}
