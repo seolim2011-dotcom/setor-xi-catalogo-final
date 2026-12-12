@@ -1059,6 +1059,13 @@
         if (category === activeCategory) return;
         activeCategory = category;
         syncFilterState();
+        /* mantÃ©m a aba escolhida Ã  vista na faixa que rola de lado */
+        var shift =
+          button.getBoundingClientRect().left -
+          filtersEl.getBoundingClientRect().left +
+          filtersEl.scrollLeft -
+          24;
+        if (filtersEl.scrollTo) filtersEl.scrollTo({ left: Math.max(0, shift), behavior: "smooth" });
         refreshFilterOptions();
         syncFilterVisibility();
         updateBackground();
@@ -1699,9 +1706,24 @@
       price.textContent = "Falar no WhatsApp";
     }
 
+    var sizesLine = document.createElement("p");
+    sizesLine.className = "card__sizes";
+    sizesLine.textContent =
+      product.category === KIDS_CATEGORY ? "Tamanhos de 2 a 16 anos" : "Tamanhos PP ao 4GG";
+
+    var foot = document.createElement("div");
+    foot.className = "card__foot";
+    var go = document.createElement("span");
+    go.className = "card__go";
+    go.setAttribute("aria-hidden", "true");
+    go.textContent = "\u2192";
+    foot.appendChild(price);
+    foot.appendChild(go);
+
     body.appendChild(category);
     body.appendChild(name);
-    body.appendChild(price);
+    body.appendChild(sizesLine);
+    body.appendChild(foot);
 
     card.appendChild(media);
     card.appendChild(body);
@@ -2171,6 +2193,98 @@
     );
   }
 
+  /* Menu do topo: abre a categoria e rola até o catálogo */
+  function initSiteNav() {
+    document.querySelectorAll("[data-nav-cat]").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        var wanted = a.getAttribute("data-nav-cat");
+        var chips = filtersEl.querySelectorAll(".filter-chip");
+        for (var i = 0; i < chips.length; i++) {
+          if (chips[i].textContent === wanted) {
+            chips[i].click();
+            break;
+          }
+        }
+        enterCatalog(e);
+      });
+    });
+  }
+
+  /* Destaque do hero: gira entre algumas camisas e abre a telinha ao tocar */
+  var FEATURED_IDS = [
+    "selecao-argentina-casa",
+    "clube-real-madrid-casa",
+    "clube-flamengo-casa",
+    "retro-brasil-1994"
+  ];
+
+  function initHeroFeature() {
+    var box = document.getElementById("hero-feature");
+    if (!box) return;
+    var list = FEATURED_IDS.map(function (id) {
+      return productById[id];
+    }).filter(Boolean);
+    if (!list.length) return;
+
+    var card = box.querySelector(".hero__feature-card");
+    var img = box.querySelector(".hero__feature-img");
+    var nameEl = box.querySelector(".hero__feature-name");
+    var priceEl = box.querySelector(".hero__feature-price");
+    var dotsEl = box.querySelector(".hero__dots");
+    var idx = 0;
+    var timer = null;
+    var dots = [];
+
+    list.forEach(function (p, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "hero__dot";
+      b.setAttribute("aria-label", "Destaque " + (i + 1) + ": " + p.name);
+      b.innerHTML = "<span>0" + (i + 1) + "</span><i></i>";
+      b.addEventListener("click", function () {
+        show(i);
+        restart();
+      });
+      dotsEl.appendChild(b);
+      dots.push(b);
+    });
+
+    function show(i) {
+      idx = i;
+      var p = list[i];
+      img.classList.add("is-out");
+      window.setTimeout(function () {
+        if (idx !== i) return;
+        img.src = imageUrl(p);
+        img.alt = "Camisa " + p.name;
+        nameEl.textContent = p.name;
+        priceEl.textContent = "";
+        if (typeof p.price === "number") fillPrice(priceEl, p.price);
+        img.classList.remove("is-out");
+      }, i === 0 && !img.getAttribute("src") ? 0 : 180);
+      dots.forEach(function (d, k) {
+        d.classList.toggle("is-active", k === i);
+      });
+    }
+
+    function restart() {
+      if (timer) window.clearInterval(timer);
+      timer = null;
+      if (prefersReducedMotion) return;
+      timer = window.setInterval(function () {
+        if (!modal.root.hidden || document.hidden) return;
+        show((idx + 1) % list.length);
+      }, 5500);
+    }
+
+    card.addEventListener("click", function () {
+      openProduct(list[idx]);
+    });
+    box.hidden = false;
+    show(0);
+    restart();
+  }
+
   /* Avaliações: só entram depoimentos REAIS, com autorização de quem escreveu.
      Formato: { nome: "Maria", cidade: "Curitiba", texto: "...", data: "dez/2026" }
      Com a lista vazia a seção não aparece. */
@@ -2323,6 +2437,8 @@
   initPromoBar();
   initCookies();
   initReviews();
+  initSiteNav();
+  initHeroFeature();
   modal.share.addEventListener("click", shareProduct);
   window.addEventListener("hashchange", openFromHash);
   openFromHash();
