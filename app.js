@@ -181,7 +181,8 @@
       '<p class="modal__story"></p>' +
       '<p class="modal__price"></p>' +
       '<div class="modal__sizes" role="group" aria-label="Tamanho">' +
-      '<span class="modal__sizes-label">Tamanho</span>' +
+      '<div class="modal__sizes-head"><span class="modal__sizes-label">Tamanho</span>' +
+      '<button type="button" class="modal__guide" data-open-policy="tamanhos">Guia de tamanhos</button></div>' +
       '<div class="modal__sizes-list"></div>' +
       "</div>" +
       '<div class="modal__actions">' +
@@ -218,6 +219,7 @@
       story: root.querySelector(".modal__story"),
       sizes: root.querySelector(".modal__sizes"),
       sizesLabel: root.querySelector(".modal__sizes-label"),
+      guide: root.querySelector(".modal__guide"),
       sizesList: root.querySelector(".modal__sizes-list"),
       chips: [],
       viewCart: root.querySelector(".modal__view-cart"),
@@ -322,6 +324,7 @@
       modal.price.textContent = "Preço a combinar";
     }
     currentProduct = product;
+    modal.guide.hidden = product.category === KIDS_CATEGORY;
     selectedSize = null;
     renderSizeChips(product);
     modal.sizes.classList.remove("is-error");
@@ -403,6 +406,7 @@
 
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
+    if (policyUi) return; /* o painel de ajuda/guia fecha primeiro */
     if (!cartUi.root.hidden) closeCart();
     else if (!modal.root.hidden) closeProduct();
   });
@@ -2011,6 +2015,7 @@
   var COOKIE_KEY = "setorxi-cookies-v1";
   var INFO_HASH = {
     cookies: "#politica-de-cookies",
+    tamanhos: "#guia-de-tamanhos",
     privacidade: "#politica-de-privacidade",
     ajuda: "#ajuda"
   };
@@ -2078,6 +2083,7 @@
       "<p><strong>Quanto tempo demora?</strong><br>Em média, cerca de 1 mês.</p>" +
       "<p><strong>Posso trocar o tamanho depois?</strong><br>Não fazemos troca, então confira o tamanho antes de pedir.</p>" +
       "<p><strong>E se chegar com defeito?</strong><br>Faz a devolução: é só mandar fotos pelo WhatsApp.</p>" +
+      "<p><strong>Qual tamanho escolher?</strong><br>Veja o <a href=\"#guia-de-tamanhos\" data-open-policy=\"tamanhos\">guia de tamanhos</a> com as medidas de cada modelo.</p>" +
       "<p><strong>Como falo com vocês?</strong><br>WhatsApp (45) 99127-1005 ou Instagram @setorxi.</p></details>" +
       '<details class="help__item" data-sec="quem-somos"><summary>Quem somos</summary>' +
       "<p>A Setor XI nasceu na arquibancada. É lá que a torcida canta junta, sofre junta e comemora junta, e é lá que a camisa deixa de ser só roupa e vira identidade.</p>" +
@@ -2140,6 +2146,96 @@
           openChat();
         });
     });
+  }
+
+  /* Tabelas de medidas (cm / kg). Comprimento e largura são da camisa;
+     altura e peso são a referência do corpo de quem veste. */
+  var SIZE_GUIDE = [
+    {
+      key: "torcedor",
+      label: "Torcedor",
+      rows: [
+        ["P", "S", "69-71", "53-55", "162-170", "50-62"],
+        ["M", "M", "71-73", "55-57", "170-176", "62-78"],
+        ["G", "L", "73-75", "57-58", "176-182", "78-83"],
+        ["GG", "XL", "75-78", "58-60", "182-190", "83-90"],
+        ["2GG", "2XL", "78-81", "60-62", "190-195", "90-97"],
+        ["3GG", "3XL", "81-83", "62-64", "192-197", "97-104"],
+        ["4GG", "4XL", "83-85", "64-65", "197-200", "104-110"]
+      ]
+    },
+    {
+      key: "jogador",
+      label: "Jogador",
+      rows: [
+        ["P", "S", "67-69", "49-51", "162-170", "50-62"],
+        ["M", "M", "69-71", "51-53", "170-175", "62-75"],
+        ["G", "L", "71-73", "53-55", "175-180", "75-80"],
+        ["GG", "XL", "73-76", "55-57", "180-185", "80-85"],
+        ["2GG", "2XL", "76-78", "57-60", "185-190", "85-90"],
+        ["3GG", "3XL", "78-79", "60-63", "190-195", "90-95"]
+      ]
+    },
+    {
+      key: "feminina",
+      label: "Feminina",
+      rows: [
+        ["P", "S", "67-69", "49-51", "162-170", "50-62"],
+        ["M", "M", "69-71", "51-53", "170-175", "62-75"],
+        ["G", "L", "71-73", "53-55", "175-180", "75-80"],
+        ["GG", "XL", "73-76", "55-57", "180-185", "80-85"],
+        ["2GG", "2XL", "76-78", "57-60", "185-190", "85-90"],
+        ["3GG", "3XL", "78-79", "60-63", "190-195", "90-95"]
+      ]
+    }
+  ];
+
+  function sizeGuideHtml() {
+    var tabs = "";
+    var panels = "";
+    SIZE_GUIDE.forEach(function (g, i) {
+      tabs +=
+        '<button type="button" class="sg__tab" role="tab" data-sg="' + g.key + '" aria-selected="' + (i === 0) + '">' +
+        g.label + "</button>";
+      var body = "";
+      g.rows.forEach(function (r) {
+        body +=
+          "<tr><th scope=\"row\">" + r[0] + "<small>" + r[1] + "</small></th>" +
+          "<td>" + r[2] + "</td><td>" + r[3] + "</td><td>" + r[4] + "</td><td>" + r[5] + "</td></tr>";
+      });
+      panels +=
+        '<div class="sg__panel" role="tabpanel" data-sg="' + g.key + '"' + (i === 0 ? "" : " hidden") + "><table class=\"sg__table\">" +
+        "<thead><tr><th scope=\"col\">Tamanho</th><th scope=\"col\">Comprimento<small>cm</small></th>" +
+        "<th scope=\"col\">Largura<small>cm</small></th><th scope=\"col\">Altura<small>cm</small></th>" +
+        "<th scope=\"col\">Peso<small>kg</small></th></tr></thead><tbody>" + body + "</tbody></table></div>";
+    });
+    return (
+      '<span class="modal__category">Medidas</span>' +
+      '<h2 class="modal__name" id="policy-title">Guia de tamanhos</h2>' +
+      '<div class="sg__tabs" role="tablist" aria-label="Tipo de camisa">' + tabs + "</div>" +
+      panels +
+      '<p class="sg__note"><strong>Comprimento</strong> e <strong>largura</strong> são as medidas da camisa. ' +
+      '<strong>Altura</strong> e <strong>peso</strong> são a referência do corpo de quem veste cada tamanho. ' +
+      "Em dúvida entre dois tamanhos, chame a gente no WhatsApp que ajudamos a escolher.</p>"
+    );
+  }
+
+  function wireSizeGuide(root, wanted) {
+    var tabs = root.querySelectorAll(".sg__tab");
+    function pick(key) {
+      tabs.forEach(function (t) {
+        t.setAttribute("aria-selected", String(t.getAttribute("data-sg") === key));
+      });
+      root.querySelectorAll(".sg__panel").forEach(function (p) {
+        p.hidden = p.getAttribute("data-sg") !== key;
+      });
+    }
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function () {
+        pick(t.getAttribute("data-sg"));
+      });
+    });
+    if (wanted) pick(wanted);
   }
 
   function privacyHtml() {
@@ -2369,11 +2465,12 @@
     root.setAttribute("aria-modal", "true");
     root.setAttribute("aria-labelledby", "policy-title");
     if (key === "ajuda") root.className += " help";
+    if (key === "tamanhos") root.className += " sizeguide";
     root.innerHTML =
       '<div class="modal__backdrop" data-close></div>' +
       '<div class="modal__dialog">' +
       '<button type="button" class="modal__close" data-close aria-label="Fechar">&times;</button>' +
-      '<div class="modal__body policy__body">' + (key === "ajuda" ? helpHtml() : key === "privacidade" ? privacyHtml() : policyHtml()) + "</div>" +
+      '<div class="modal__body policy__body">' + (key === "ajuda" ? helpHtml() : key === "privacidade" ? privacyHtml() : key === "tamanhos" ? sizeGuideHtml() : policyHtml()) + "</div>" +
       "</div>";
     root.addEventListener("click", function (e) {
       if (e.target.closest("[data-close]")) closePolicy();
@@ -2385,13 +2482,14 @@
 
   /* spec: "cookies", "ajuda" ou "ajuda:secao" (abre já naquela seção) */
   function openPolicy(opener, spec) {
-    if (policyUi) return;
+    if (policyUi) closePolicy();
     var parts = (spec || "cookies").split(":");
     policyKey = INFO_HASH[parts[0]] ? parts[0] : "cookies";
     policyOpener = opener || null;
     policyUi = buildPolicy(policyKey);
     document.body.classList.add("modal-open");
     policyUi.close.focus();
+    if (policyKey === "tamanhos") wireSizeGuide(policyUi.root, parts[1]);
     if (parts[1]) {
       var sec = policyUi.root.querySelector('details[data-sec="' + parts[1] + '"]');
       if (sec) {
