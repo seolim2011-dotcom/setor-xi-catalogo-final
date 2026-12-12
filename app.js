@@ -19,18 +19,8 @@
 
   /* Fundo por categoria: valor = caminho da imagem, ou lista de imagens
      que alternam entre si (slideshow) enquanto a aba estiver ativa. */
-  var CATEGORY_BACKGROUNDS = {
-    Todos: "img/bg-todos.jpg",
-    "Camisas de Seleção": [
-      "img/bg-selecao-brasil.jpg",
-      "img/bg-selecao-espanha.jpg",
-      "img/bg-selecao-argentina.jpg",
-    ],
-    "Camisas de Clube": "img/bg-camisas-de-clube.jpg",
-    "Edições Especiais": "img/bg-especiais.jpg",
-    Retrô: "img/bg-retro.jpg",
-    "Corta-Ventos": "img/bg-corta-ventos.jpg",
-  };
+  /* Sem fotos de fundo: o hero usa sÃ³ o fundo preto com brilho verde (CSS). */
+  var CATEGORY_BACKGROUNDS = {};
 
   var BG_ROTATE_MS = 8500;
 
