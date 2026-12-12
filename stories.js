@@ -81,7 +81,7 @@ window.SETOR_XI_TEAM_STORIES = {
   "Noruega": "Com Haaland como grande estrela, a seleção norueguesa tem uma geração de destaque no futebol europeu.",
   "Nottingham Forest": "O clube inglês, sob comando de Brian Clough, foi campeão europeu em 1979 e 1980.",
   "País de Gales": "A seleção dos \"Dragões\" chegou às semifinais da Eurocopa de 2016 e voltou a uma Copa do Mundo em 2022.",
-  "Palmeiras": "O Verdão, de São Paulo, venceu a Libertadores em 1999, 2020 e 2021 e joga no Allianz Parque.",
+  "Palmeiras": "O Verdão, de São Paulo, venceu a Libertadores em 1999, 2020 e 2021 e joga no Nubank Parque.",
   "Panamá": "A seleção panamenha disputou sua primeira Copa do Mundo em 2018.",
   "Panathinaikos": "Um dos maiores clubes da Grécia, de Atenas, chegou à final da Copa dos Campeões Europeus de 1971. Seu símbolo é o trevo.",
   "Paraguai": "A \"Albirroja\" venceu a Copa América em 1953 e 1979 e é conhecida pela garra.",
