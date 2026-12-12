@@ -2002,3 +2002,174 @@ html.hero-locked .cart-fab {
   line-height: 1.4;
   color: var(--muted);
 }
+
+/* ---------- Filtros e "Acabou de chegar" ---------- */
+
+.filters-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 7px 15px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--white);
+  font: inherit;
+  font-size: var(--step-1);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.filters-toggle:hover,
+.filters-toggle[aria-expanded="true"] {
+  border-color: var(--accent);
+}
+
+.filters-toggle[hidden] {
+  display: none;
+}
+
+.filters-toggle__count {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 18px;
+  text-align: center;
+}
+
+.filters-toggle__count[hidden] {
+  display: none;
+}
+
+.filters-panel {
+  flex: 1 1 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px 14px;
+  align-items: end;
+  padding-top: 4px;
+}
+
+.filters-panel[hidden] {
+  display: none;
+}
+
+.fp__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.fp__field label {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.fp__field select {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--white);
+  font: inherit;
+  font-size: var(--step0);
+}
+
+.fp__field select:focus-visible {
+  border-color: var(--accent);
+}
+
+.fp__clear {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 4px 2px;
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: var(--step-1);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.fp__clear[hidden] {
+  display: none;
+}
+
+.novelties {
+  padding-top: 28px;
+}
+
+.novelties[hidden] {
+  display: none;
+}
+
+.novelties__title {
+  margin: 0 0 14px;
+  font-size: var(--step1);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* uma linha que rola de lado, com encaixe card a card */
+.novelties__list.grid {
+  display: flex;
+  gap: 16px;
+  padding: 0 0 18px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: #3a3a3a transparent;
+}
+
+.novelties__list .card {
+  flex: 0 0 210px;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+@media (max-width: 900px) {
+  .filters-toggle {
+    min-height: 40px;
+    padding: 9px 15px;
+  }
+
+  .filters-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fp__field select {
+    font-size: 16px; /* evita zoom do iOS ao abrir */
+  }
+}
+
+@media (max-width: 480px) {
+  .novelties__list .card {
+    flex-basis: 150px;
+  }
+
+  .novelties__list.grid {
+    gap: 12px;
+  }
+}
+
+/* celular: com os filtros abertos a barra deixa de grudar no topo
+   (senão ela ocupa um terço da tela enquanto a pessoa rola) */
+@media (max-width: 900px) {
+  .catalog-nav:has(.filters-panel:not([hidden])) {
+    position: static;
+  }
+}

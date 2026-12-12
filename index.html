@@ -30,7 +30,7 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Store","name":"Setor XI","url":"https://setorxi.com.br/","logo":"https://setorxi.com.br/img/logo-reverse.png","image":"https://setorxi.com.br/img/og.png","description":"Camisas de seleções, clubes, retrô, corta-ventos, kids e edições especiais. Vista o Jogo. Viva o Esporte.","sameAs":["https://instagram.com/setorxi"],"contactPoint":{"@type":"ContactPoint","telephone":"+55-45-99127-1005","contactType":"customer service","availableLanguage":"Portuguese"}}
   </script>
-  <link rel="stylesheet" href="styles.css?v=202612121254" />
+  <link rel="stylesheet" href="styles.css?v=202612121322" />
 </head>
 <body>
   <header class="site-header">
@@ -66,11 +66,17 @@
     <div class="container catalog-nav__inner">
       <div class="filters" id="filters" role="group" aria-label="Filtrar por categoria"></div>
       <input type="search" class="search-input" id="search-input" placeholder="Buscar pelo nome..." aria-label="Buscar camisa pelo nome" />
+      <button type="button" class="filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filters-panel">Filtros<span class="filters-toggle__count" hidden></span></button>
       <p class="catalog-nav__count" id="result-count"></p>
+      <div class="filters-panel" id="filters-panel" hidden></div>
     </div>
   </nav>
 
   <main class="container">
+    <section class="novelties" id="novidades" aria-labelledby="novidades-titulo" hidden>
+      <h2 class="novelties__title" id="novidades-titulo">Acabou de chegar</h2>
+      <div class="novelties__list grid"></div>
+    </section>
     <section class="grid" id="product-grid" aria-live="polite"></section>
     <!-- seo:start (gerado por tools/gen-seo.ps1) -->
     <noscript>
@@ -436,7 +442,7 @@
   </footer>
 
   <!-- Dados do catálogo: edite products.js -->
-  <script src="products.js?v=202612121254"></script>
-  <script src="app.js?v=202612121254"></script>
+  <script src="products.js?v=202612121322"></script>
+  <script src="app.js?v=202612121322"></script>
 </body>
 </html>

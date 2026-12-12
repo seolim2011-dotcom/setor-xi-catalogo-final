@@ -994,6 +994,8 @@
         if (category === activeCategory) return;
         activeCategory = category;
         syncFilterState();
+        refreshFilterOptions();
+        syncFilterVisibility();
         updateBackground();
         swapGrid();
       });
@@ -1197,28 +1199,269 @@
       });
   }
 
+  /* --- Filtros (time, modelo, preço) e ordenação --- */
+  var filterState = { team: "", type: "", price: "", sort: "az" };
+  var PRICE_BUCKETS = [
+    { id: "ate150", label: "Até R$ 150", test: function (p) { return p <= 150; } },
+    { id: "151-200", label: "R$ 151 a R$ 200", test: function (p) { return p > 150 && p <= 200; } },
+    { id: "201-250", label: "R$ 201 a R$ 250", test: function (p) { return p > 200 && p <= 250; } },
+    { id: "250mais", label: "Acima de R$ 250", test: function (p) { return p > 250; } },
+  ];
+  var PRICE_TBD = "combinar";
+  var TYPE_ORDER = ["Casa", "Fora", "Terceira", "Manga longa", "Outros modelos"];
+  var SORT_OPTIONS = [
+    ["az", "Nome (A a Z)"],
+    ["novidades", "Novidades primeiro"],
+    ["menor", "Menor preço"],
+    ["maior", "Maior preço"],
+  ];
+
+  var productMeta = {};
+  var productOrder = {};
+  products.forEach(function (p, i) {
+    productOrder[p.id] = i;
+  });
+
+  /* Time/seleção e modelo (casa, fora...) saem do próprio nome do produto:
+     "Brasil 2026/27 — Casa (Kids)" -> time "Brasil", modelo "Casa". */
+  function metaOf(product) {
+    var cached = productMeta[product.id];
+    if (cached) return cached;
+    var name = product.name.replace(/\s*\(Kids\)\s*$/i, "");
+    var cut = name.indexOf(" \u2014 ");
+    var head = cut === -1 ? name : name.slice(0, cut);
+    var tail = cut === -1 ? "" : normalizeText(name.slice(cut + 3));
+    var team = head.replace(/\s+\d{4}(\/\d{2,4})?\s*$/, "").replace(/^Corta-?Vento\s+/i, "").trim() || head;
+    var type = "Outros modelos";
+    if (/^casa/.test(tail)) type = "Casa";
+    else if (/^fora/.test(tail)) type = "Fora";
+    else if (/^terceira/.test(tail)) type = "Terceira";
+    else if (/manga longa/.test(tail)) type = "Manga longa";
+    cached = { team: team, type: type };
+    productMeta[product.id] = cached;
+    return cached;
+  }
+
+  function inActiveCategory(product) {
+    return activeCategory === "Todos" || product.category === activeCategory;
+  }
+
+  function priceMatches(product, bucketId) {
+    if (!bucketId) return true;
+    if (typeof product.price !== "number") return bucketId === PRICE_TBD;
+    for (var i = 0; i < PRICE_BUCKETS.length; i++) {
+      if (PRICE_BUCKETS[i].id === bucketId) return PRICE_BUCKETS[i].test(product.price);
+    }
+    return false;
+  }
+
+  function matchesFilters(product) {
+    var meta = metaOf(product);
+    if (filterState.team && meta.team !== filterState.team) return false;
+    if (filterState.type && meta.type !== filterState.type) return false;
+    return priceMatches(product, filterState.price);
+  }
+
+  function activeFilterCount() {
+    return (
+      (filterState.team ? 1 : 0) +
+      (filterState.type ? 1 : 0) +
+      (filterState.price ? 1 : 0) +
+      (filterState.sort !== "az" ? 1 : 0)
+    );
+  }
+
+  function sortProducts(list) {
+    var byName = function (a, b) {
+      return a.name.localeCompare(b.name, "pt-BR", { numeric: true, sensitivity: "base" });
+    };
+    var byPrice = function (dir) {
+      return function (a, b) {
+        var pa = typeof a.price === "number" ? a.price : null;
+        var pb = typeof b.price === "number" ? b.price : null;
+        if (pa === null && pb === null) return byName(a, b);
+        if (pa === null) return 1;
+        if (pb === null) return -1;
+        return pa === pb ? byName(a, b) : (pa - pb) * dir;
+      };
+    };
+    if (filterState.sort === "novidades") {
+      list.sort(function (a, b) {
+        return productOrder[b.id] - productOrder[a.id];
+      });
+    } else if (filterState.sort === "menor") {
+      list.sort(byPrice(1));
+    } else if (filterState.sort === "maior") {
+      list.sort(byPrice(-1));
+    } else {
+      list.sort(byName);
+    }
+  }
+
+  var filtersToggle = document.getElementById("filters-toggle");
+  var filtersPanel = document.getElementById("filters-panel");
+  var fp = {};
+
+  function optionHtml(value, label, selected) {
+    return (
+      '<option value="' + escapeXml(value) + '"' + (selected ? " selected" : "") + ">" +
+      escapeXml(label) + "</option>"
+    );
+  }
+
+  function countBy(list, keyFn) {
+    var counts = {};
+    list.forEach(function (p) {
+      var k = keyFn(p);
+      counts[k] = (counts[k] || 0) + 1;
+    });
+    return counts;
+  }
+
+  /* repõe as opções de acordo com a aba ativa (e zera o que não existe nela) */
+  function refreshFilterOptions() {
+    if (!fp.team) return;
+    var scope = products.filter(inActiveCategory);
+
+    var teams = countBy(scope, function (p) { return metaOf(p).team; });
+    var teamNames = Object.keys(teams).sort(function (a, b) {
+      return a.localeCompare(b, "pt-BR", { sensitivity: "base" });
+    });
+    if (filterState.team && !teams[filterState.team]) filterState.team = "";
+    fp.team.innerHTML =
+      optionHtml("", "Todos (" + teamNames.length + ")", !filterState.team) +
+      teamNames.map(function (t) {
+        return optionHtml(t, t + " (" + teams[t] + ")", t === filterState.team);
+      }).join("");
+
+    var types = countBy(scope, function (p) { return metaOf(p).type; });
+    if (filterState.type && !types[filterState.type]) filterState.type = "";
+    fp.type.innerHTML =
+      optionHtml("", "Todos", !filterState.type) +
+      TYPE_ORDER.filter(function (t) { return types[t]; }).map(function (t) {
+        return optionHtml(t, t + " (" + types[t] + ")", t === filterState.type);
+      }).join("");
+
+    var priced = {};
+    scope.forEach(function (p) {
+      if (typeof p.price !== "number") priced[PRICE_TBD] = (priced[PRICE_TBD] || 0) + 1;
+      PRICE_BUCKETS.forEach(function (b) {
+        if (typeof p.price === "number" && b.test(p.price)) priced[b.id] = (priced[b.id] || 0) + 1;
+      });
+    });
+    if (filterState.price && !priced[filterState.price]) filterState.price = "";
+    fp.price.innerHTML =
+      optionHtml("", "Qualquer preço", !filterState.price) +
+      PRICE_BUCKETS.filter(function (b) { return priced[b.id]; }).map(function (b) {
+        return optionHtml(b.id, b.label + " (" + priced[b.id] + ")", b.id === filterState.price);
+      }).join("") +
+      (priced[PRICE_TBD]
+        ? optionHtml(PRICE_TBD, "Preço a combinar (" + priced[PRICE_TBD] + ")", filterState.price === PRICE_TBD)
+        : "");
+
+    fp.sort.innerHTML = SORT_OPTIONS.map(function (o) {
+      return optionHtml(o[0], o[1], o[0] === filterState.sort);
+    }).join("");
+    syncFilterBadge();
+  }
+
+  function syncFilterBadge() {
+    if (!filtersToggle) return;
+    var n = activeFilterCount();
+    var badge = filtersToggle.querySelector(".filters-toggle__count");
+    badge.textContent = n ? String(n) : "";
+    badge.hidden = !n;
+    fp.clear.hidden = !n;
+  }
+
+  function buildFilterPanel() {
+    if (!filtersToggle || !filtersPanel) return;
+    filtersPanel.innerHTML =
+      '<div class="fp__field"><label for="fp-team">Time ou seleção</label><select id="fp-team"></select></div>' +
+      '<div class="fp__field"><label for="fp-type">Modelo</label><select id="fp-type"></select></div>' +
+      '<div class="fp__field"><label for="fp-price">Preço</label><select id="fp-price"></select></div>' +
+      '<div class="fp__field"><label for="fp-sort">Ordenar por</label><select id="fp-sort"></select></div>' +
+      '<button type="button" class="fp__clear" hidden>Limpar filtros</button>';
+    fp.team = filtersPanel.querySelector("#fp-team");
+    fp.type = filtersPanel.querySelector("#fp-type");
+    fp.price = filtersPanel.querySelector("#fp-price");
+    fp.sort = filtersPanel.querySelector("#fp-sort");
+    fp.clear = filtersPanel.querySelector(".fp__clear");
+
+    filtersToggle.addEventListener("click", function () {
+      var open = filtersPanel.hidden;
+      filtersPanel.hidden = !open;
+      filtersToggle.setAttribute("aria-expanded", String(open));
+    });
+
+    function onChange() {
+      filterState.team = fp.team.value;
+      filterState.type = fp.type.value;
+      filterState.price = fp.price.value;
+      filterState.sort = fp.sort.value;
+      syncFilterBadge();
+      renderGrid(false);
+    }
+    [fp.team, fp.type, fp.price, fp.sort].forEach(function (el) {
+      el.addEventListener("change", onChange);
+    });
+    fp.clear.addEventListener("click", function () {
+      filterState = { team: "", type: "", price: "", sort: "az" };
+      refreshFilterOptions();
+      renderGrid(false);
+    });
+    refreshFilterOptions();
+  }
+
+  function syncFilterVisibility() {
+    var hide = activeCategory === CONTACT_CATEGORY;
+    if (filtersToggle) filtersToggle.hidden = hide;
+    if (filtersPanel && hide) {
+      filtersPanel.hidden = true;
+      if (filtersToggle) filtersToggle.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  /* --- Faixa "Acabou de chegar": os últimos produtos adicionados --- */
+  var noveltiesEl = document.getElementById("novidades");
+  var noveltiesBuilt = false;
+  var NOVELTIES_COUNT = 10;
+
+  function renderNovelties(show) {
+    if (!noveltiesEl) return;
+    noveltiesEl.hidden = !show;
+    if (!show || noveltiesBuilt) return;
+    noveltiesBuilt = true;
+    var list = noveltiesEl.querySelector(".novelties__list");
+    products
+      .slice(-NOVELTIES_COUNT)
+      .reverse()
+      .forEach(function (product) {
+        list.appendChild(createCard(product));
+      });
+  }
+
   /* --- Grade de produtos --- */
   function renderGrid(animate) {
     if (activeCategory === CONTACT_CATEGORY) {
+      renderNovelties(false);
       renderContact();
       return;
     }
 
     var query = normalizeText(searchQuery.trim());
     var visible = products.filter(function (product) {
-      var matchesCategory =
-        activeCategory === "Todos" || product.category === activeCategory;
       var matchesQuery = !query || normalizeText(product.name).indexOf(query) !== -1;
-      return matchesCategory && matchesQuery;
+      return inActiveCategory(product) && matchesQuery && matchesFilters(product);
     });
 
-    // sempre em ordem alfabética pelo nome
-    visible.sort(function (a, b) {
-      return a.name.localeCompare(b.name, "pt-BR", {
-        numeric: true,
-        sensitivity: "base",
-      });
-    });
+    // ordem padrão: alfabética; o visitante pode trocar em "Ordenar por"
+    sortProducts(visible);
+
+    // a faixa de novidades só aparece na vitrine "limpa"
+    renderNovelties(
+      activeCategory === "Todos" && !query && activeFilterCount() === 0
+    );
 
     if (countEl) {
       countEl.textContent =
@@ -1232,6 +1475,8 @@
       empty.className = "grid__empty";
       empty.textContent = query
         ? 'Nenhuma camisa encontrada para "' + searchQuery.trim() + '".'
+        : activeFilterCount()
+        ? "Nenhuma camisa com esses filtros. Tente limpar alguns deles."
         : "Nenhuma camisa nesta categoria por enquanto.";
       gridEl.appendChild(empty);
       return;
@@ -1923,6 +2168,8 @@
   /* --- Início --- */
   if (!gridEl || !filtersEl) return;
   buildFilters();
+  buildFilterPanel();
+  syncFilterVisibility();
   updateBackground();
   renderGrid(true);
   initSurvey();
