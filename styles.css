@@ -2282,3 +2282,42 @@ html.hero-locked .cart-fab {
     padding-top: 20px;
   }
 }
+
+/* ---------- Avaliações de clientes (só aparece com depoimentos reais) ---------- */
+
+.reviews {
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+
+.reviews__title {
+  margin: 0 0 20px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.reviews__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.review {
+  margin: 0;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.review__text {
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+
+.review__who {
+  color: var(--muted);
+  font-size: 0.9rem;
+}

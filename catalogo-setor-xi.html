@@ -2292,6 +2292,45 @@ html.hero-locked .cart-fab {
   }
 }
 
+/* ---------- Avaliações de clientes (só aparece com depoimentos reais) ---------- */
+
+.reviews {
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+
+.reviews__title {
+  margin: 0 0 20px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.reviews__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.review {
+  margin: 0;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.review__text {
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+
+.review__who {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
   </style>
 </head>
 <body>
@@ -2698,6 +2737,7 @@ html.hero-locked .cart-fab {
         <a href="https://wa.me/5545991271005" target="_blank" rel="noopener">WhatsApp (45) 99127-1005</a>
         <a href="#ajuda" data-open-policy="ajuda">Ajuda</a>
         <a href="#ajuda" data-open-policy="ajuda:quem-somos">Quem somos</a>
+        <a href="#politica-de-privacidade" data-open-policy="privacidade">Política de privacidade</a>
         <a href="#politica-de-cookies" data-open-policy="cookies">Política de cookies</a>
       </nav>
       <span class="site-footer__meta">© 2026 Setor XI · Vista o Jogo</span>
@@ -6386,7 +6426,11 @@ window.SETOR_XI_PRODUCTS = [
      O site não usa cookies de publicidade nem de análise: só o
      localStorage essencial (carrinho e a escolha neste aviso). */
   var COOKIE_KEY = "setorxi-cookies-v1";
-  var INFO_HASH = { cookies: "#politica-de-cookies", ajuda: "#ajuda" };
+  var INFO_HASH = {
+    cookies: "#politica-de-cookies",
+    privacidade: "#politica-de-privacidade",
+    ajuda: "#ajuda"
+  };
   var policyUi = null;
   var policyOpener = null;
   var policyKey = "cookies";
@@ -6405,7 +6449,7 @@ window.SETOR_XI_PRODUCTS = [
       "</ul>" +
       "<p>Esses dados ficam só no seu aparelho (armazenamento local do navegador), não são enviados para a gente e são essenciais para o carrinho funcionar. Por isso não precisam de consentimento.</p>" +
       "<h3>O que não usamos</h3>" +
-      "<p>Não usamos cookies de publicidade, de rastreamento nem ferramentas de análise de visitas, e não vendemos nem compartilhamos dados de navegação.</p>" +
+      "<p>Não usamos cookies de publicidade, de rastreamento nem ferramentas de análise de visitas, e não vendemos nem compartilhamos dados de navegação. Veja também a nossa <a href=\"#politica-de-privacidade\" data-open-policy=\"privacidade\">política de privacidade</a>.</p>" +
       "<h3>Dados que você envia por vontade própria</h3>" +
       "<ul>" +
       "<li><strong>Formulário de contato:</strong> nome, contato e interesse vão para uma planilha da loja (Google Planilhas, processada pelo Google) só para a gente responder você.</li>" +
@@ -6515,6 +6559,84 @@ window.SETOR_XI_PRODUCTS = [
     });
   }
 
+  function privacyHtml() {
+    return (
+      '<span class="modal__category">Privacidade</span>' +
+      '<h2 class="modal__name" id="policy-title">Política de privacidade</h2>' +
+      '<p class="policy__date">Atualizada em dezembro de 2026</p>' +
+      "<p>A Setor XI respeita a sua privacidade e trata os seus dados conforme a Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018). Aqui explicamos, de forma simples, o que fazemos com eles.</p>" +
+      "<h3>Quem é o responsável</h3>" +
+      "<p>A Setor XI, loja de camisas de futebol. Contato para qualquer assunto de privacidade: WhatsApp (45) 99127-1005 ou Instagram @setorxi.</p>" +
+      "<h3>Quais dados coletamos</h3>" +
+      "<ul>" +
+      "<li><strong>Formulário de contato:</strong> nome, WhatsApp ou Instagram e, se você quiser, o time do coração, bairro ou geração.</li>" +
+      "<li><strong>Pedido pelo WhatsApp:</strong> o que você escreve na conversa, como camisas escolhidas, tamanhos, nome e endereço de entrega.</li>" +
+      "<li><strong>Comprovante do Pix:</strong> o arquivo que você mesmo envia para o nosso WhatsApp. Ele não passa por este site.</li>" +
+      "<li><strong>Dados do navegador:</strong> o carrinho e a escolha do aviso de cookies ficam só no seu aparelho. Veja a política de cookies.</li>" +
+      "</ul>" +
+      "<p>Não pedimos CPF, dados de cartão nem senhas pelo site.</p>" +
+      "<h3>Para que usamos</h3>" +
+      "<ul>" +
+      "<li>Responder você e atender o seu pedido.</li>" +
+      "<li>Confirmar o pagamento e combinar a entrega.</li>" +
+      "<li>Cumprir obrigações legais, como as do Código de Defesa do Consumidor.</li>" +
+      "</ul>" +
+      "<p>Não vendemos os seus dados e não os usamos para publicidade de terceiros.</p>" +
+      "<h3>Com quem compartilhamos</h3>" +
+      "<ul>" +
+      "<li><strong>Google:</strong> os dados do formulário de contato são gravados numa planilha da loja (Google Planilhas).</li>" +
+      "<li><strong>WhatsApp (Meta):</strong> as conversas e os comprovantes que você envia.</li>" +
+      "<li><strong>Hospedagem do site (Hostinger):</strong> como todo site, o servidor registra dados técnicos de acesso, como o endereço IP, por segurança.</li>" +
+      "<li><strong>Transportadora ou Correios:</strong> só o nome e o endereço necessários para a entrega.</li>" +
+      "</ul>" +
+      "<h3>Por quanto tempo guardamos</h3>" +
+      "<p>Pelo tempo necessário para atender você e cumprir obrigações legais. Depois disso, apagamos ou deixamos de usar os dados.</p>" +
+      "<h3>Os seus direitos</h3>" +
+      "<p>Você pode pedir, a qualquer momento: confirmação de que tratamos os seus dados, acesso a eles, correção, exclusão, informação sobre com quem compartilhamos e a retirada do seu consentimento. É só nos chamar pelo WhatsApp ou Instagram que respondemos o quanto antes.</p>" +
+      "<h3>Segurança</h3>" +
+      "<p>O site usa conexão segura (HTTPS) e coletamos o mínimo de dados necessário. Nenhum sistema é 100% imune, mas cuidamos do que você nos confia.</p>" +
+      "<h3>Mudanças nesta política</h3>" +
+      "<p>Se algo mudar, atualizamos esta página e a data no topo.</p>"
+    );
+  }
+
+  /* Avaliações: só entram depoimentos REAIS, com autorização de quem escreveu.
+     Formato: { nome: "Maria", cidade: "Curitiba", texto: "...", data: "dez/2026" }
+     Com a lista vazia a seção não aparece. */
+  var REVIEWS = [];
+
+  function initReviews() {
+    if (!REVIEWS.length) return;
+    var footer = document.querySelector(".site-footer");
+    if (!footer) return;
+    var sec = document.createElement("section");
+    sec.className = "reviews container";
+    sec.id = "avaliacoes";
+    sec.setAttribute("aria-labelledby", "avaliacoes-titulo");
+    var h = document.createElement("h2");
+    h.id = "avaliacoes-titulo";
+    h.className = "reviews__title";
+    h.textContent = "O que dizem os clientes";
+    var list = document.createElement("div");
+    list.className = "reviews__list";
+    REVIEWS.forEach(function (r) {
+      var fig = document.createElement("figure");
+      fig.className = "review";
+      var q = document.createElement("blockquote");
+      q.className = "review__text";
+      q.textContent = r.texto;
+      var cap = document.createElement("figcaption");
+      cap.className = "review__who";
+      cap.textContent = [r.nome, r.cidade, r.data].filter(Boolean).join(" · ");
+      fig.appendChild(q);
+      fig.appendChild(cap);
+      list.appendChild(fig);
+    });
+    sec.appendChild(h);
+    sec.appendChild(list);
+    footer.parentNode.insertBefore(sec, footer);
+  }
+
   function buildPolicy(key) {
     var root = document.createElement("div");
     root.className = "modal policy";
@@ -6526,7 +6648,7 @@ window.SETOR_XI_PRODUCTS = [
       '<div class="modal__backdrop" data-close></div>' +
       '<div class="modal__dialog">' +
       '<button type="button" class="modal__close" data-close aria-label="Fechar">&times;</button>' +
-      '<div class="modal__body policy__body">' + (key === "ajuda" ? helpHtml() : policyHtml()) + "</div>" +
+      '<div class="modal__body policy__body">' + (key === "ajuda" ? helpHtml() : key === "privacidade" ? privacyHtml() : policyHtml()) + "</div>" +
       "</div>";
     root.addEventListener("click", function (e) {
       if (e.target.closest("[data-close]")) closePolicy();
@@ -6629,6 +6751,7 @@ window.SETOR_XI_PRODUCTS = [
   initSurvey();
   initPromoBar();
   initCookies();
+  initReviews();
   modal.share.addEventListener("click", shareProduct);
   window.addEventListener("hashchange", openFromHash);
   openFromHash();
